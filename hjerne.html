@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RechargeLife Lab – Hjerne &amp; Hjernerystelse</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Belleza&family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --petrol: #013F58;
+      --petrol-dark: #012D40;
+      --petrol-soft: rgba(1, 63, 88, 0.08);
+      --blue-gray: #B6CCD7;
+      --blue-gray-soft: rgba(182, 204, 215, 0.25);
+      --taupe: #94857B;
+      --sand: #E0DFD8;
+      --sand-light: #F2F0EA;
+      --card-bg: #FAF9F6;
+      --ink: #151F28;
+      --muted: #55626E;
+      --white: #FFFFFF;
+      --ok: #2E6F5E;
+      --ok-bg: #E5F0EC;
+      --warn: #A67638;
+      --warn-bg: #F6EFE3;
+      --alert: #9E4742;
+      --alert-bg: #F5E8E7;
+      --radius: 14px;
+      --shadow: 0 4px 18px rgba(21, 31, 40, 0.06);
+    }
+
+    body.dark-gentle {
+      --sand-light: #121A21;
+      --card-bg: #1B2630;
+      --sand: #2A3844;
+      --ink: #E6ECEF;
+      --muted: #A4B3BE;
+      --petrol-soft: rgba(182, 204, 215, 0.12);
+      --blue-gray-soft: rgba(182, 204, 215, 0.14);
+      --ok-bg: rgba(46, 111, 94, 0.24);
+      --warn-bg: rgba(166, 118, 56, 0.24);
+      --alert-bg: rgba(158, 71, 66, 0.24);
+      --shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--sand-light);
+      color: var(--ink);
+      line-height: 1.55;
+      font-variant-numeric: tabular-nums;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    h1, h2, h3 {
+      font-family: 'Belleza', Georgia, serif;
+      font-weight: 400;
+      margin: 0;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    header {
+      background: var(--petrol);
+      color: var(--white);
+      padding: 18px 0;
+      border-bottom: 3px solid var(--taupe);
+    }
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand-title { font-family: 'Belleza', serif; font-size: 1.7rem; letter-spacing: 0.03em; }
+    .brand-sub { font-family: 'Montserrat', sans-serif; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--blue-gray); }
+    .header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .privacy-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(182, 204, 215, 0.35);
+      padding: 6px 12px; border-radius: 999px; font-size: 0.78rem;
+    }
+    .privacy-dot { width: 7px; height: 7px; border-radius: 50%; background: #6CD4B5; }
+
+    main { padding: 24px 0 60px; }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid rgba(148, 133, 123, 0.28);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+      margin-bottom: 22px;
+    }
+    .section-title { font-size: 1.5rem; color: var(--petrol); margin-bottom: 6px; }
+    body.dark-gentle .section-title { color: var(--blue-gray); }
+    .section-desc { color: var(--muted); font-size: 0.92rem; margin: 0 0 18px; }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .btn {
+      font-family: 'Montserrat', sans-serif; font-size: 0.8rem; font-weight: 600;
+      padding: 9px 16px; border-radius: 999px; border: 1px solid transparent;
+      cursor: pointer; transition: all 0.16s ease; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-primary { background: var(--petrol); color: var(--white); }
+    .btn-primary:hover { background: var(--petrol-dark); }
+    .btn-secondary { background: transparent; color: var(--petrol); border-color: var(--petrol); }
+    body.dark-gentle .btn-secondary { color: var(--blue-gray); border-color: var(--blue-gray); }
+    .btn-secondary:hover { background: var(--petrol-soft); }
+    .btn-subtle { background: var(--sand); color: var(--ink); }
+    .btn-header { background: rgba(255,255,255,0.14); color: var(--white); border-color: rgba(182,204,215,0.45); font-size: 0.76rem; padding: 7px 13px; }
+    .btn-header:hover { background: rgba(255,255,255,0.24); }
+    .btn-danger { background: var(--alert-bg); color: var(--alert); border-color: rgba(158,71,66,0.35); }
+
+    /* Stepper */
+    .step-bar {
+      display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap;
+    }
+    .step-pill {
+      flex: 1; min-width: 140px; text-align: center;
+      padding: 8px 12px; border-radius: 10px; font-size: 0.8rem; font-weight: 600;
+      background: var(--sand); color: var(--muted); cursor: pointer; border: none;
+      font-family: 'Montserrat', sans-serif;
+    }
+    .step-pill.active { background: var(--petrol); color: var(--white); }
+    .step-panel { display: none; }
+    .step-panel.active { display: block; }
+
+    /* Form grids */
+    .meta-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px;
+    }
+    @media (max-width: 720px) { .meta-grid { grid-template-columns: 1fr; } }
+    .field label {
+      display: block; font-family: 'Montserrat', sans-serif; font-size: 0.74rem;
+      font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;
+      color: var(--muted); margin-bottom: 6px;
+    }
+    .field input, .field textarea, .field select {
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid rgba(148, 133, 123, 0.45);
+      background: var(--sand-light); color: var(--ink);
+      font-family: inherit; font-size: 0.94rem;
+    }
+
+    /* Symptom scale buttons (0-4) */
+    .domain-block { margin-bottom: 20px; }
+    .domain-title {
+      font-family: 'Montserrat', sans-serif; font-size: 0.82rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.08em; color: var(--petrol);
+      margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px solid var(--sand);
+    }
+    body.dark-gentle .domain-title { color: var(--blue-gray); }
+    .symptom-row {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; padding: 10px 0; border-bottom: 1px dashed rgba(148,133,123,0.22);
+    }
+    .symptom-name { font-size: 0.95rem; font-weight: 500; min-width: 200px; }
+    .scale-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+    .scale-btn {
+      min-width: 44px; padding: 8px 10px; border-radius: 9px;
+      border: 1px solid rgba(148,133,123,0.45); background: var(--sand-light);
+      color: var(--ink); font-weight: 600; font-size: 0.85rem; cursor: pointer;
+    }
+    .scale-btn.selected {
+      background: var(--petrol); color: var(--white); border-color: var(--petrol);
+    }
+    .scale-legend {
+      font-size: 0.78rem; color: var(--muted); margin-bottom: 14px;
+      background: var(--blue-gray-soft); padding: 8px 12px; border-radius: 8px;
+    }
+
+    /* KPIs & Charts */
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px;
+    }
+    @media (max-width: 760px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    .kpi-card {
+      background: var(--sand-light); border: 1px solid rgba(148,133,123,0.25);
+      border-radius: 12px; padding: 14px 16px;
+    }
+    .kpi-label {
+      font-family: 'Montserrat', sans-serif; font-size: 0.7rem; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--muted); margin-bottom: 4px;
+    }
+    .kpi-val { font-family: 'Belleza', serif; font-size: 1.9rem; color: var(--petrol); line-height: 1.1; }
+    body.dark-gentle .kpi-val { color: var(--blue-gray); }
+    .kpi-sub { font-size: 0.76rem; color: var(--muted); margin-top: 4px; }
+
+    .charts-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 20px; }
+    @media (max-width: 860px) { .charts-grid { grid-template-columns: 1fr; } }
+    .chart-box { position: relative; height: 290px; width: 100%; }
+
+    .history-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+    .history-item {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; padding: 10px 14px; border-radius: 10px;
+      background: var(--sand-light); border: 1px solid rgba(148,133,123,0.24);
+      font-size: 0.86rem;
+    }
+    .disclaimer { font-size: 0.78rem; color: var(--muted); margin-top: 12px; }
+    footer {
+      text-align: center; color: var(--muted); font-size: 0.8rem;
+      padding: 20px 0 40px; border-top: 1px solid var(--sand);
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff; color: #151F28; }
+      .card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="container header-inner">
+    <div>
+      <div class="brand-title">RechargeLife Lab · Hjerne &amp; Restitution</div>
+      <div class="brand-sub">Skånsom sporing ved hjernerystelse &amp; hjernetræthed</div>
+    </div>
+    <div class="header-actions no-print">
+      <button type="button" class="btn btn-header" id="darkToggleBtn">Skånsom mørk visning</button>
+      <div class="privacy-badge">
+        <span class="privacy-dot"></span>
+        100 % lokalt i din browser
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- Top toolbar -->
+  <div class="card no-print" style="padding:14px 20px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+    <div class="btn-row">
+      <button type="button" class="btn btn-primary" id="newEntryBtn">+ Ny registrering</button>
+      <button type="button" class="btn btn-secondary" id="demoBtn">Indlæs eksempel-forløb</button>
+    </div>
+    <div class="btn-row">
+      <button type="button" class="btn btn-subtle" onclick="window.print()">Print / Gem PDF til læge</button>
+      <button type="button" class="btn btn-danger" id="clearAllBtn">Slet alle data</button>
+    </div>
+  </div>
+
+  <!-- 3-step gentle form -->
+  <section class="card no-print" id="entryCard">
+    <h1 class="section-title">Registrér din nuværende status (ca. 2 min.)</h1>
+    <p class="section-desc">Tag det i dit eget tempo. Dine svar gemmes kun lokalt på denne enhed, så du kan følge din udvikling fra baseline og gennem dit forløb.</p>
+
+    <div class="step-bar">
+      <button type="button" class="step-pill active" data-step="1">1. Dato &amp; Symptomer</button>
+      <button type="button" class="step-pill" data-step="2">2. Hverdags-kapacitet</button>
+      <button type="button" class="step-pill" data-step="3">3. Balance &amp; Gem</button>
+    </div>
+
+    <!-- Step 1 -->
+    <div class="step-panel active" id="step1">
+      <div class="meta-grid">
+        <div class="field">
+          <label for="entryDate">Dato</label>
+          <input type="date" id="entryDate" />
+        </div>
+        <div class="field">
+          <label for="entryLabel">Tidspunkt i forløb</label>
+          <input type="text" id="entryLabel" placeholder="F.eks. Baseline, Efter 10 sessioner..." />
+        </div>
+        <div class="field">
+          <label for="entrySessions">Antal HBOT-sessioner (valgfrit)</label>
+          <input type="number" id="entrySessions" min="0" max="200" value="0" />
+        </div>
+      </div>
+
+      <div class="scale-legend">
+        <strong>Skala (0–4):</strong> 0 = Ingen gener · 1 = Let · 2 = Moderat · 3 = Tydelig · 4 = Svær
+      </div>
+
+      <div id="symptomsFormContainer"></div>
+
+      <div class="btn-row" style="justify-content:flex-end; margin-top:16px;">
+        <button type="button" class="btn btn-primary" onclick="goStep(2)">Næste: Hverdags-kapacitet &rarr;</button>
+      </div>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="step-panel" id="step2">
+      <div class="meta-grid">
+        <div class="field">
+          <label for="screenMins">Skærmtid uden forværring (min.)</label>
+          <input type="number" id="screenMins" min="0" max="600" value="20" />
+        </div>
+        <div class="field">
+          <label for="goodHours">"Gode timer" på en typisk dag</label>
+          <input type="number" id="goodHours" min="0" max="24" step="0.5" value="4" />
+        </div>
+        <div class="field">
+          <label for="energyBattery">Oplevet energibatteri (0–100 %)</label>
+          <input type="number" id="energyBattery" min="0" max="100" value="45" />
+        </div>
+      </div>
+      <div class="btn-row" style="justify-content:space-between; margin-top:16px;">
+        <button type="button" class="btn btn-subtle" onclick="goStep(1)">&larr; Tilbage</button>
+        <button type="button" class="btn btn-primary" onclick="goStep(3)">Næste: Balance &amp; Gem &rarr;</button>
+      </div>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="step-panel" id="step3">
+      <div class="meta-grid">
+        <div class="field">
+          <label for="balanceOpen">Etbensstand – åbne øjne (sek., valgfrit)</label>
+          <input type="number" id="balanceOpen" min="0" max="120" placeholder="F.eks. 25" />
+        </div>
+        <div class="field">
+          <label for="balanceClosed">Etbensstand – lukkede øjne (sek., valgfrit)</label>
+          <input type="number" id="balanceClosed" min="0" max="120" placeholder="F.eks. 8" />
+        </div>
+        <div class="field">
+          <label for="entryNote">Kort note (valgfrit)</label>
+          <input type="text" id="entryNote" placeholder="F.eks. Mindre hovedpine efter arbejde" />
+        </div>
+      </div>
+      <div class="btn-row" style="justify-content:space-between; margin-top:16px;">
+        <button type="button" class="btn btn-subtle" onclick="goStep(2)">&larr; Tilbage</button>
+        <button type="button" class="btn btn-primary" id="saveEntryBtn">Gem registrering</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dashboard -->
+  <section class="card" id="dashboardCard">
+    <h2 class="section-title">Overblik over din udvikling</h2>
+    <p class="section-desc" id="dashSubtitle">Ingen registreringer endnu – udfyld skemaet herover eller klik på "Indlæs eksempel-forløb".</p>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Samlet symptombyrde</div>
+        <div class="kpi-val" id="kpiBurden">–</div>
+        <div class="kpi-sub" id="kpiBurdenSub">Ud af 48 (lavere er bedre)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Gode timer pr. dag</div>
+        <div class="kpi-val" id="kpiHours">–</div>
+        <div class="kpi-sub" id="kpiHoursSub">Hverdags-kapacitet</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Skærmtolerance</div>
+        <div class="kpi-val" id="kpiScreen">–</div>
+        <div class="kpi-sub">Minutter uden forværring</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Energibatteri</div>
+        <div class="kpi-val" id="kpiEnergy">–</div>
+        <div class="kpi-sub" id="kpiBalanceSub">Oplevet dagligt niveau</div>
+      </div>
+    </div>
+
+    <div class="charts-grid">
+      <div>
+        <h3 style="font-size:1.15rem; color:var(--petrol); margin-bottom:8px;">Symptomprofil (4 domæner)</h3>
+        <div class="chart-box"><canvas id="radarChart"></canvas></div>
+      </div>
+      <div>
+        <h3 style="font-size:1.15rem; color:var(--petrol); margin-bottom:8px;">Udvikling over tid</h3>
+        <div class="chart-box"><canvas id="trendChart"></canvas></div>
+      </div>
+    </div>
+
+    <div style="margin-top:22px;">
+      <h3 style="font-size:1.15rem; color:var(--petrol); margin-bottom:6px;">Registrerede målinger</h3>
+      <div class="history-list" id="historyList"></div>
+    </div>
+
+    <div class="disclaimer">
+      Bemærk: Dette værktøj er et personligt sporingsredskab til at følge symptomer og hverdagsenergi over tid – ikke medicinsk diagnostik eller behandling. Del gerne PDF-oversigten med din læge, neurolog eller fysioterapeut.
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">RechargeLife Lab · Hjerne &amp; Restitution · 100 % lokal lagring i browseren</div>
+</footer>
+
+<script>
+  const STORAGE_KEY = 'rechargelife_brain_tracker_v1';
+  const DOMAINS = [
+    { id: 'fysisk', label: 'Fysisk', items: [
+      { id: 'hovedpine', name: 'Hovedpine' },
+      { id: 'svimmelhed', name: 'Svimmelhed / balanceusikkerhed' },
+      { id: 'trykken', name: 'Trykken i hovedet eller nakkespænding' }
+    ]},
+    { id: 'sanser', label: 'Sanser', items: [
+      { id: 'lys', name: 'Lysfølsomhed' },
+      { id: 'lyd', name: 'Lydfølsomhed' },
+      { id: 'skaerm', name: 'Skærm- og læsetræthed' }
+    ]},
+    { id: 'kognitiv', label: 'Kognitivt', items: [
+      { id: 'taage', name: 'Hjernetåge / langsommere tænkning' },
+      { id: 'konc', name: 'Koncentrationsbesvær' },
+      { id: 'hukom', name: 'Hukommelsesbesvær i hverdagen' }
+    ]},
+    { id: 'energi', label: 'Energi & søvn', items: [
+      { id: 'udtraet', name: 'Hurtig udtrætning' },
+      { id: 'soevn', name: 'Søvnforstyrrelser / ikke udhvilet' },
+      { id: 'uro', name: 'Indre uro eller overstimulering' }
+    ]}
+  ];
+
+  let entries = [];
+  let currentScores = {};
+  let radarChart = null;
+  let trendChart = null;
+
+  function initForm() {
+    document.getElementById('entryDate').value = new Date().toISOString().slice(0, 10);
+    const wrap = document.getElementById('symptomsFormContainer');
+    wrap.innerHTML = '';
+    DOMAINS.forEach(dom => {
+      const block = document.createElement('div');
+      block.className = 'domain-block';
+      block.innerHTML = `<div class="domain-title">${dom.label}</div>`;
+      dom.items.forEach(it => {
+        currentScores[it.id] = 2;
+        const row = document.createElement('div');
+        row.className = 'symptom-row';
+        row.innerHTML = `
+          <div class="symptom-name">${it.name}</div>
+          <div class="scale-btns" data-item="${it.id}">
+            ${[0,1,2,3,4].map(v => `<button type="button" class="scale-btn ${v===2?'selected':''}" data-val="${v}">${v}</button>`).join('')}
+          </div>`;
+        block.appendChild(row);
+      });
+      wrap.appendChild(block);
+    });
+
+    wrap.querySelectorAll('.scale-btns').forEach(group => {
+      group.querySelectorAll('.scale-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          group.querySelectorAll('.scale-btn').forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          currentScores[group.dataset.item] = Number(btn.dataset.val);
+        });
+      });
+    });
+  }
+
+  function goStep(n) {
+    document.querySelectorAll('.step-panel').forEach((p, i) => p.classList.toggle('active', i + 1 === n));
+    document.querySelectorAll('.step-pill').forEach((p, i) => p.classList.toggle('active', i + 1 === n));
+  }
+
+  document.querySelectorAll('.step-pill').forEach(pill => {
+    pill.addEventListener('click', () => goStep(Number(pill.dataset.step)));
+  });
+
+  function loadData() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      entries = raw ? JSON.parse(raw) : [];
+    } catch (_) { entries = []; }
+  }
+
+  function saveData() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(entries)); } catch (_) {}
+  }
+
+  function domainTotals(entry) {
+    return DOMAINS.map(d => d.items.reduce((s, it) => s + (Number(entry.scores[it.id]) || 0), 0));
+  }
+
+  function totalBurden(entry) {
+    return domainTotals(entry).reduce((a, b) => a + b, 0);
+  }
+
+  function render() {
+    entries.sort((a, b) => a.date.localeCompare(b.date));
+    const histEl = document.getElementById('historyList');
+
+    if (!entries.length) {
+      document.getElementById('dashSubtitle').textContent = 'Ingen registreringer endnu – udfyld skemaet herover eller klik på "Indlæs eksempel-forløb".';
+      document.getElementById('kpiBurden').textContent = '–';
+      document.getElementById('kpiHours').textContent = '–';
+      document.getElementById('kpiScreen').textContent = '–';
+      document.getElementById('kpiEnergy').textContent = '–';
+      histEl.innerHTML = '<p style="color:var(--muted);font-size:0.86rem;">Ingen målinger gemt endnu.</p>';
+      if (radarChart) { radarChart.destroy(); radarChart = null; }
+      if (trendChart) { trendChart.destroy(); trendChart = null; }
+      return;
+    }
+
+    const latest = entries[entries.length - 1];
+    const first = entries[0];
+    const burdenNow = totalBurden(latest);
+    const burdenFirst = totalBurden(first);
+
+    document.getElementById('dashSubtitle').textContent = `Seneste registrering: ${latest.date}${latest.label ? ' (' + latest.label + ')' : ''} · ${entries.length} måling(er) i alt.`;
+    document.getElementById('kpiBurden').textContent = `${burdenNow} / 48`;
+    document.getElementById('kpiBurdenSub').textContent = entries.length > 1
+      ? `Ændring siden start: ${burdenNow - burdenFirst > 0 ? '+' : ''}${burdenNow - burdenFirst} point`
+      : 'Ud af 48 (lavere er bedre)';
+    document.getElementById('kpiHours').textContent = `${latest.goodHours} t`;
+    document.getElementById('kpiScreen').textContent = `${latest.screenMins} min`;
+    document.getElementById('kpiEnergy').textContent = `${latest.energyBattery} %`;
+    document.getElementById('kpiBalanceSub').textContent = latest.balanceOpen
+      ? `Etbensstand: ${latest.balanceOpen}s åbne / ${latest.balanceClosed || '–'}s lukkede`
+      : 'Oplevet dagligt niveau';
+
+    // Radar (0-12 per domain, lower = fewer symptoms)
+    const rCtx = document.getElementById('radarChart').getContext('2d');
+    if (radarChart) radarChart.destroy();
+    const rDatasets = [{
+      label: `Seneste (${latest.date})`,
+      data: domainTotals(latest),
+      borderColor: '#013F58',
+      backgroundColor: 'rgba(1, 63, 88, 0.22)',
+      borderWidth: 2.5,
+      pointBackgroundColor: '#013F58'
+    }];
+    if (entries.length > 1) {
+      rDatasets.push({
+        label: `Start (${first.date})`,
+        data: domainTotals(first),
+        borderColor: '#94857B',
+        backgroundColor: 'rgba(148, 133, 123, 0.12)',
+        borderDash: [5, 4],
+        borderWidth: 2,
+        pointBackgroundColor: '#94857B'
+      });
+    }
+    radarChart = new Chart(rCtx, {
+      type: 'radar',
+      data: { labels: DOMAINS.map(d => d.label), datasets: rDatasets },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        scales: { r: { min: 0, max: 12, ticks: { stepSize: 3, backdropColor: 'transparent' } } },
+        plugins: { legend: { position: 'bottom' } }
+      }
+    });
+
+    // Trend chart
+    const tCtx = document.getElementById('trendChart').getContext('2d');
+    if (trendChart) trendChart.destroy();
+    trendChart = new Chart(tCtx, {
+      type: 'line',
+      data: {
+        labels: entries.map(e => e.label ? `${e.date} (${e.label})` : e.date),
+        datasets: [
+          {
+            label: 'Symptombyrde (0–48, lavere er bedre)',
+            data: entries.map(totalBurden),
+            borderColor: '#9E4742',
+            backgroundColor: 'rgba(158, 71, 66, 0.12)',
+            yAxisID: 'y', tension: 0.25, borderWidth: 2.5
+          },
+          {
+            label: 'Gode timer pr. dag',
+            data: entries.map(e => e.goodHours),
+            borderColor: '#2E6F5E',
+            backgroundColor: 'rgba(46, 111, 94, 0.12)',
+            yAxisID: 'y1', tension: 0.25, borderWidth: 2.5
+          }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { position: 'bottom' } },
+        scales: {
+          y: { type: 'linear', position: 'left', min: 0, max: 48, title: { display: true, text: 'Symptombyrde' } },
+          y1: { type: 'linear', position: 'right', min: 0, max: 16, grid: { drawOnChartArea: false }, title: { display: true, text: 'Gode timer' } }
+        }
+      }
+    });
+
+    // History list
+    histEl.innerHTML = entries.slice().reverse().map((e, revIdx) => {
+      const idx = entries.length - 1 - revIdx;
+      return `<div class="history-item">
+        <div>
+          <strong>${e.date}</strong> ${e.label ? '· ' + e.label : ''} ${e.sessions ? `· ${e.sessions} HBOT-sessioner` : ''}<br>
+          <span style="color:var(--muted);">Byrde: <strong>${totalBurden(e)}/48</strong> · Gode timer: <strong>${e.goodHours} t</strong> · Skærm: <strong>${e.screenMins} min</strong> · Energi: <strong>${e.energyBattery}%</strong>${e.note ? ' · ' + e.note : ''}</span>
+        </div>
+        <button type="button" class="btn btn-danger no-print" style="padding:5px 10px;font-size:0.74rem;" onclick="deleteEntry(${idx})">Slet</button>
+      </div>`;
+    }).join('');
+  }
+
+  function deleteEntry(idx) {
+    entries.splice(idx, 1);
+    saveData();
+    render();
+  }
+
+  document.getElementById('saveEntryBtn').addEventListener('click', () => {
+    const entry = {
+      date: document.getElementById('entryDate').value || new Date().toISOString().slice(0, 10),
+      label: document.getElementById('entryLabel').value.trim(),
+      sessions: Number(document.getElementById('entrySessions').value) || 0,
+      scores: { ...currentScores },
+      screenMins: Number(document.getElementById('screenMins').value) || 0,
+      goodHours: Number(document.getElementById('goodHours').value) || 0,
+      energyBattery: Number(document.getElementById('energyBattery').value) || 0,
+      balanceOpen: document.getElementById('balanceOpen').value ? Number(document.getElementById('balanceOpen').value) : null,
+      balanceClosed: document.getElementById('balanceClosed').value ? Number(document.getElementById('balanceClosed').value) : null,
+      note: document.getElementById('entryNote').value.trim()
+    };
+    entries.push(entry);
+    saveData();
+    goStep(1);
+    render();
+    document.getElementById('dashboardCard').scrollIntoView({ behavior: 'smooth' });
+  });
+
+  document.getElementById('demoBtn').addEventListener('click', () => {
+    entries = [
+      {
+        date: '2026-10-01', label: 'Baseline', sessions: 0,
+        scores: { hovedpine: 3, svimmelhed: 2, trykken: 3, lys: 3, lyd: 3, skaerm: 4, taage: 3, konc: 3, hukom: 2, udtraet: 4, soevn: 3, uro: 2 },
+        screenMins: 15, goodHours: 3, energyBattery: 35, balanceOpen: 14, balanceClosed: 4, note: 'Opstart efter hjernerystelse'
+      },
+      {
+        date: '2026-10-22', label: 'Efter 10 sessioner', sessions: 10,
+        scores: { hovedpine: 2, svimmelhed: 1, trykken: 2, lys: 2, lyd: 2, skaerm: 3, taage: 2, konc: 2, hukom: 2, udtraet: 3, soevn: 2, uro: 2 },
+        screenMins: 35, goodHours: 5.5, energyBattery: 55, balanceOpen: 22, balanceClosed: 7, note: 'Mindre hovedpine om eftermiddagen'
+      },
+      {
+        date: '2026-11-15', label: 'Efter 20 sessioner', sessions: 20,
+        scores: { hovedpine: 1, svimmelhed: 1, trykken: 1, lys: 1, lyd: 1, skaerm: 2, taage: 1, konc: 1, hukom: 1, udtraet: 2, soevn: 1, uro: 1 },
+        screenMins: 60, goodHours: 8, energyBattery: 75, balanceOpen: 35, balanceClosed: 12, note: 'Klarere hoved og bedre søvn'
+      }
+    ];
+    saveData();
+    render();
+  });
+
+  document.getElementById('clearAllBtn').addEventListener('click', () => {
+    if (confirm('Vil du slette alle gemte registreringer på denne enhed?')) {
+      entries = [];
+      saveData();
+      render();
+    }
+  });
+
+  document.getElementById('newEntryBtn').addEventListener('click', () => {
+    goStep(1);
+    document.getElementById('entryCard').scrollIntoView({ behavior: 'smooth' });
+  });
+
+  document.getElementById('darkToggleBtn').addEventListener('click', () => {
+    const isDark = document.body.classList.toggle('dark-gentle');
+    document.getElementById('darkToggleBtn').textContent = isDark ? 'Lys sand-visning' : 'Skånsom mørk visning';
+  });
+
+  initForm();
+  loadData();
+  render();
+</script>
+</body>
+</html>
