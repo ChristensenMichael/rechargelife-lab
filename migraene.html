@@ -3,87 +3,81 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RechargeLife Lab – Migræne &amp; Hverdagsfunktion</title>
+  <title>Migræne &amp; Hverdagsfunktion | RechargeLife Lab</title>
+  <link rel="canonical" href="https://lab.rechargelife.dk/migraene.html" />
+  <link rel="icon" href="favicon.png" type="image/png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Belleza&family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <style>
     :root {
-      --petrol: #013F58;
-      --petrol-dark: #012D40;
-      --petrol-soft: rgba(1, 63, 88, 0.08);
-      --blue-gray: #B6CCD7;
-      --blue-gray-soft: rgba(182, 204, 215, 0.25);
-      --taupe: #94857B;
-      --sand: #E0DFD8;
-      --sand-light: #F2F0EA;
-      --card-bg: #FAF9F6;
-      --ink: #151F28;
-      --muted: #55626E;
-      --white: #FFFFFF;
-      --ok: #2E6F5E;
-      --ok-bg: #E5F0EC;
-      --warn: #A67638;
-      --warn-bg: #F6EFE3;
-      --alert: #9E4742;
-      --alert-bg: #F5E8E7;
-      --radius: 14px;
-      --shadow: 0 4px 18px rgba(21, 31, 40, 0.06);
+      --petrol: #013F58; --petrol-dark: #012D40; --petrol-soft: rgba(1, 63, 88, 0.08);
+      --blue-gray: #B6CCD7; --blue-gray-soft: rgba(182, 204, 215, 0.25); --taupe: #94857B;
+      --sand: #E0DFD8; --sand-light: #F2F0EA; --card-bg: #FAF9F6; --ink: #151F28; --muted: #55626E; --white: #FFFFFF;
+      --ok: #2E6F5E; --warn: #A67638; --alert: #9E4742; --alert-bg: #F5E8E7;
+      --radius: 14px; --shadow: 0 4px 18px rgba(21, 31, 40, 0.06);
     }
-
     body.dark-gentle {
-      --sand-light: #121A21;
-      --card-bg: #1B2630;
-      --sand: #2A3844;
-      --ink: #E6ECEF;
-      --muted: #A4B3BE;
-      --petrol-soft: rgba(182, 204, 215, 0.12);
-      --blue-gray-soft: rgba(182, 204, 215, 0.14);
-      --ok-bg: rgba(46, 111, 94, 0.24);
-      --warn-bg: rgba(166, 118, 56, 0.24);
-      --alert-bg: rgba(158, 71, 66, 0.24);
-      --shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
+      --sand-light: #121A21; --card-bg: #1B2630; --sand: #2A3844; --ink: #E6ECEF; --muted: #A4B3BE;
+      --petrol-soft: rgba(182, 204, 215, 0.12); --blue-gray-soft: rgba(182, 204, 215, 0.14);
+      --alert-bg: rgba(158, 71, 66, 0.24); --shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
     }
-
     * { box-sizing: border-box; }
     body {
-      margin: 0;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--sand-light);
-      color: var(--ink);
-      line-height: 1.55;
-      font-variant-numeric: tabular-nums;
-      transition: background 0.2s ease, color 0.2s ease;
+      margin: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--sand-light); color: var(--ink); line-height: 1.55;
+      font-variant-numeric: tabular-nums; transition: background 0.2s ease, color 0.2s ease;
     }
     h1, h2, h3 { font-family: 'Belleza', Georgia, serif; font-weight: 400; margin: 0; }
-    .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
-
-    header {
-      background: var(--petrol); color: var(--white);
-      padding: 18px 0; border-bottom: 3px solid var(--taupe);
-    }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+    header { background: var(--petrol); color: var(--white); padding: 16px 0; border-bottom: 3px solid var(--taupe); }
     .header-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
-    .brand-title { font-family: 'Belleza', serif; font-size: 1.7rem; letter-spacing: 0.03em; }
-    .brand-sub { font-family: 'Montserrat', sans-serif; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--blue-gray); }
-    .header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-    .privacy-badge {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: rgba(255,255,255,0.12); border: 1px solid rgba(182,204,215,0.35);
-      padding: 6px 12px; border-radius: 999px; font-size: 0.78rem;
-    }
-    .privacy-dot { width: 7px; height: 7px; border-radius: 50%; background: #6CD4B5; }
+    .brand-link { text-decoration: none; color: inherit; display: flex; flex-direction: column; gap: 2px; }
+    .brand-title { font-family: 'Belleza', serif; font-size: 1.65rem; letter-spacing: 0.03em; color: var(--white); }
+    .brand-sub { font-family: 'Montserrat', sans-serif; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--blue-gray); }
+    
+/* Fælles RechargeLife Lab navigation */
+.lab-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.lab-nav a {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.86);
+  text-decoration: none;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  transition: all 0.16s ease;
+}
+.lab-nav a:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+}
+.lab-nav a.active {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(182, 204, 215, 0.55);
+  color: #FFFFFF;
+}
+.lab-nav a.ext-link {
+  border-color: rgba(182, 204, 215, 0.4);
+  color: #B6CCD7;
+}
+.lab-nav a.ext-link:hover {
+  background: rgba(182, 204, 215, 0.2);
+  color: #FFFFFF;
+}
 
     main { padding: 24px 0 60px; }
-    .card {
-      background: var(--card-bg); border: 1px solid rgba(148,133,123,0.28);
-      border-radius: var(--radius); box-shadow: var(--shadow);
-      padding: 24px; margin-bottom: 22px;
-    }
+    .card { background: var(--card-bg); border: 1px solid rgba(148,133,123,0.28); border-radius: var(--radius); box-shadow: var(--shadow); padding: 24px; margin-bottom: 22px; }
     .section-title { font-size: 1.5rem; color: var(--petrol); margin-bottom: 6px; }
     body.dark-gentle .section-title { color: var(--blue-gray); }
     .section-desc { color: var(--muted); font-size: 0.92rem; margin: 0 0 18px; }
-
     .btn-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
     .btn {
       font-family: 'Montserrat', sans-serif; font-size: 0.8rem; font-weight: 600;
@@ -95,7 +89,6 @@
     .btn-secondary { background: transparent; color: var(--petrol); border-color: var(--petrol); }
     body.dark-gentle .btn-secondary { color: var(--blue-gray); border-color: var(--blue-gray); }
     .btn-subtle { background: var(--sand); color: var(--ink); }
-    .btn-header { background: rgba(255,255,255,0.14); color: var(--white); border-color: rgba(182,204,215,0.45); font-size: 0.76rem; padding: 7px 13px; }
     .btn-danger { background: var(--alert-bg); color: var(--alert); border-color: rgba(158,71,66,0.35); }
 
     .form-section-title {
@@ -104,20 +97,17 @@
       margin: 18px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--sand);
     }
     body.dark-gentle .form-section-title { color: var(--blue-gray); }
-
     .form-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
     @media (max-width: 760px) { .form-grid { grid-template-columns: 1fr; } }
     .field label {
       display: block; font-family: 'Montserrat', sans-serif; font-size: 0.73rem;
-      font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em;
-      color: var(--muted); margin-bottom: 6px;
+      font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin-bottom: 6px;
     }
     .field input, .field select {
       width: 100%; padding: 10px 12px; border-radius: 10px;
       border: 1px solid rgba(148,133,123,0.45); background: var(--sand-light);
       color: var(--ink); font-family: inherit; font-size: 0.94rem;
     }
-
     .trigger-group { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
     .trigger-chip {
       padding: 7px 13px; border-radius: 999px; font-size: 0.82rem; font-weight: 500;
@@ -126,12 +116,8 @@
     }
     .trigger-chip.active { background: var(--petrol); color: var(--white); border-color: var(--petrol); }
 
-    /* 30-day Real Accounting Bar */
     .month-bar-wrap { margin: 16px 0 22px; }
-    .month-bar {
-      display: flex; height: 28px; border-radius: 999px; overflow: hidden;
-      background: var(--sand); border: 1px solid rgba(148,133,123,0.3);
-    }
+    .month-bar { display: flex; height: 28px; border-radius: 999px; overflow: hidden; background: var(--sand); border: 1px solid rgba(148,133,123,0.3); }
     .seg-headache { background: var(--alert); color: #fff; font-size: 0.75rem; font-weight: 700; display: flex; align-items: center; justify-content: center; }
     .seg-tail { background: var(--warn); color: #fff; font-size: 0.75rem; font-weight: 700; display: flex; align-items: center; justify-content: center; }
     .seg-free { background: var(--ok); color: #fff; font-size: 0.75rem; font-weight: 700; display: flex; align-items: center; justify-content: center; }
@@ -140,10 +126,7 @@
 
     .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px; }
     @media (max-width: 760px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
-    .kpi-card {
-      background: var(--sand-light); border: 1px solid rgba(148,133,123,0.25);
-      border-radius: 12px; padding: 14px 16px;
-    }
+    .kpi-card { background: var(--sand-light); border: 1px solid rgba(148,133,123,0.25); border-radius: 12px; padding: 14px 16px; }
     .kpi-label { font-family: 'Montserrat', sans-serif; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 4px; }
     .kpi-val { font-family: 'Belleza', serif; font-size: 1.9rem; color: var(--petrol); line-height: 1.1; }
     body.dark-gentle .kpi-val { color: var(--blue-gray); }
@@ -158,6 +141,8 @@
     }
     .disclaimer { font-size: 0.78rem; color: var(--muted); margin-top: 12px; }
     footer { text-align: center; color: var(--muted); font-size: 0.8rem; padding: 20px 0 40px; border-top: 1px solid var(--sand); }
+    footer a { color: var(--petrol); text-decoration: none; }
+    body.dark-gentle footer a { color: var(--blue-gray); }
     @media print {
       .no-print { display: none !important; }
       body { background: #fff; color: #151F28; }
@@ -168,17 +153,17 @@
 <body>
 <header>
   <div class="container header-inner">
-    <div>
-      <div class="brand-title">RechargeLife Lab · Migræne &amp; Hverdagsfunktion</div>
-      <div class="brand-sub">Hele migrænecyklussen – anfaldsdage, "halen" &amp; frie dage</div>
-    </div>
-    <div class="header-actions no-print">
-      <button type="button" class="btn btn-header" id="darkToggleBtn">Skånsom mørk visning</button>
-      <div class="privacy-badge">
-        <span class="privacy-dot"></span>
-        100 % lokalt i din browser
-      </div>
-    </div>
+    <a href="index.html" class="brand-link">
+      <span class="brand-title">RechargeLife Lab</span>
+      <span class="brand-sub">Migræne &amp; Hverdagsfunktion · Hele cyklussen</span>
+    </a>
+    <nav class="lab-nav no-print" aria-label="Hovednavigation">
+  <a href="index.html">Oversigt</a>
+  <a href="bloddata.html">Bloddata &amp; Biologisk Alder</a>
+  <a href="hjerne.html">Hjerne &amp; Restitution</a>
+  <a href="migraene.html" class="active">Migræne</a>
+  <a href="https://rechargelife.dk" class="ext-link">&larr; RechargeLife.dk</a>
+</nav>
   </div>
 </header>
 
@@ -187,6 +172,7 @@
     <div class="btn-row">
       <button type="button" class="btn btn-primary" onclick="document.getElementById('entryCard').scrollIntoView({behavior:'smooth'})">+ Ny månedsregistrering</button>
       <button type="button" class="btn btn-secondary" id="demoBtn">Indlæs eksempel-forløb</button>
+      <button type="button" class="btn btn-subtle" id="darkToggleBtn">Skånsom mørk visning</button>
     </div>
     <div class="btn-row">
       <button type="button" class="btn btn-subtle" onclick="window.print()">Print / Gem PDF til læge</button>
@@ -194,79 +180,32 @@
     </div>
   </div>
 
-  <!-- Entry form -->
   <section class="card no-print" id="entryCard">
     <h1 class="section-title">Månedsstatus for migræne (ca. 2 min.)</h1>
     <p class="section-desc">Registrér ikke kun selve hovedpinedagene, men også forvarsler, efterdønninger ("halen") og hvad du reelt kan foretage dig på de migrænefri dage.</p>
 
     <div class="form-section-title">1. Periode &amp; Anfaldsbyrde (selve hovedpinefasen)</div>
     <div class="form-grid">
-      <div class="field">
-        <label for="mMonth">Måned / Periode</label>
-        <input type="month" id="mMonth" />
-      </div>
-      <div class="field">
-        <label for="mHeadacheDays">Antal migrænedage (hovedpine)</label>
-        <input type="number" id="mHeadacheDays" min="0" max="30" value="6" />
-      </div>
-      <div class="field">
-        <label for="mSeverity">Gns. sværhedsgrad (1–10)</label>
-        <input type="number" id="mSeverity" min="1" max="10" value="7" />
-      </div>
-      <div class="field">
-        <label for="mDuration">Typisk varighed pr. anfald (timer)</label>
-        <input type="number" id="mDuration" min="1" max="72" value="14" />
-      </div>
-      <div class="field">
-        <label for="mAura">Aura før/under anfald?</label>
-        <select id="mAura">
-          <option value="Nej">Nej</option>
-          <option value="Indimellem">Indimellem</option>
-          <option value="Ja, ofte">Ja, ofte</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="mSessions">HBOT-sessioner i perioden (valgfrit)</label>
-        <input type="number" id="mSessions" min="0" max="60" value="0" />
-      </div>
+      <div class="field"><label for="mMonth">Måned / Periode</label><input type="month" id="mMonth" /></div>
+      <div class="field"><label for="mHeadacheDays">Antal migrænedage (hovedpine)</label><input type="number" id="mHeadacheDays" min="0" max="30" value="6" /></div>
+      <div class="field"><label for="mSeverity">Gns. sværhedsgrad (1–10)</label><input type="number" id="mSeverity" min="1" max="10" value="7" /></div>
+      <div class="field"><label for="mDuration">Typisk varighed pr. anfald (timer)</label><input type="number" id="mDuration" min="1" max="72" value="14" /></div>
+      <div class="field"><label for="mAura">Aura før/under anfald?</label><select id="mAura"><option value="Nej">Nej</option><option value="Indimellem">Indimellem</option><option value="Ja, ofte">Ja, ofte</option></select></div>
+      <div class="field"><label for="mSessions">HBOT-sessioner i perioden (valgfrit)</label><input type="number" id="mSessions" min="0" max="60" value="0" /></div>
     </div>
 
     <div class="form-section-title">2. Forvarsler &amp; "Halen" (det skjulte mørketal)</div>
     <div class="form-grid">
-      <div class="field">
-        <label for="mProdromeDays">Dage med forvarsler (prodromal fase)</label>
-        <input type="number" id="mProdromeDays" min="0" max="20" value="3" />
-      </div>
-      <div class="field">
-        <label for="mPostdromeDays">Haledage efter anfald (postdromal fase)</label>
-        <input type="number" id="mPostdromeDays" min="0" max="20" value="5" />
-      </div>
-      <div class="field">
-        <label for="mMedDays">Dage med anfaldsmedicin pr. måned</label>
-        <input type="number" id="mMedDays" min="0" max="30" value="5" />
-      </div>
+      <div class="field"><label for="mProdromeDays">Dage med forvarsler (prodromal fase)</label><input type="number" id="mProdromeDays" min="0" max="20" value="3" /></div>
+      <div class="field"><label for="mPostdromeDays">Haledage efter anfald (postdromal fase)</label><input type="number" id="mPostdromeDays" min="0" max="20" value="5" /></div>
+      <div class="field"><label for="mMedDays">Dage med anfaldsmedicin pr. måned</label><input type="number" id="mMedDays" min="0" max="30" value="5" /></div>
     </div>
 
     <div class="form-section-title">3. Funktion på migrænefri dage (interiktal byrde)</div>
     <div class="form-grid">
-      <div class="field">
-        <label for="mFreeCapacity">Hvad kan du på migrænefri dage? (0–100 %)</label>
-        <input type="number" id="mFreeCapacity" min="0" max="100" value="65" />
-      </div>
-      <div class="field">
-        <label for="mPlanFreedom">Tør du planlægge frit? (1=Nej, 5=Helt frit)</label>
-        <select id="mPlanFreedom">
-          <option value="1">1 – Holder mig meget tilbage</option>
-          <option value="2">2 – Ofte usikker på planer</option>
-          <option value="3" selected>3 – Delvist frit, med forbehold</option>
-          <option value="4">4 – Planlægger næsten frit</option>
-          <option value="5">5 – Planlægger helt frit</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="mNote">Kort note (valgfrit)</label>
-        <input type="text" id="mNote" placeholder="F.eks. Kortere tømmermænds-fase" />
-      </div>
+      <div class="field"><label for="mFreeCapacity">Hvad kan du på migrænefri dage? (0–100 %)</label><input type="number" id="mFreeCapacity" min="0" max="100" value="65" /></div>
+      <div class="field"><label for="mPlanFreedom">Tør du planlægge frit? (1=Nej, 5=Helt frit)</label><select id="mPlanFreedom"><option value="1">1 – Holder mig meget tilbage</option><option value="2">2 – Ofte usikker på planer</option><option value="3" selected>3 – Delvist frit, med forbehold</option><option value="4">4 – Planlægger næsten frit</option><option value="5">5 – Planlægger helt frit</option></select></div>
+      <div class="field"><label for="mNote">Kort note (valgfrit)</label><input type="text" id="mNote" placeholder="F.eks. Kortere tømmermænds-fase" /></div>
     </div>
 
     <div class="form-section-title">4. Typiske triggere i perioden (klik for at vælge)</div>
@@ -277,15 +216,12 @@
     </div>
   </section>
 
-  <!-- Dashboard -->
   <section class="card" id="dashboardCard">
     <h2 class="section-title">Månedens Reelle Regnskab (30 dage)</h2>
     <p class="section-desc" id="dashSubtitle">Ingen registreringer endnu – udfyld skemaet herover eller klik på "Indlæs eksempel-forløb".</p>
 
     <div class="month-bar-wrap">
-      <div class="month-bar" id="monthBar">
-        <div class="seg-free" style="width:100%;">Afventer data</div>
-      </div>
+      <div class="month-bar" id="monthBar"><div class="seg-free" style="width:100%;">Afventer data</div></div>
       <div class="bar-legend">
         <span><span class="dot" style="background:var(--alert);"></span>Hovedpinedage</span>
         <span><span class="dot" style="background:var(--warn);"></span>Forvarsels- &amp; haledage (mørketal)</span>
@@ -294,26 +230,10 @@
     </div>
 
     <div class="kpi-grid">
-      <div class="kpi-card">
-        <div class="kpi-label">Samlet påvirkede dage</div>
-        <div class="kpi-val" id="kpiAffected">–</div>
-        <div class="kpi-sub" id="kpiAffectedSub">Hovedpine + forvarsler + hale</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Rigtigt frie dage</div>
-        <div class="kpi-val" id="kpiFree">–</div>
-        <div class="kpi-sub">Ud af 30 dage</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Kapacitet på frie dage</div>
-        <div class="kpi-val" id="kpiCap">–</div>
-        <div class="kpi-sub" id="kpiPlanSub">Hverdagsfunktion mellem anfald</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Anfaldsmedicin</div>
-        <div class="kpi-val" id="kpiMed">–</div>
-        <div class="kpi-sub">Dage pr. måned</div>
-      </div>
+      <div class="kpi-card"><div class="kpi-label">Samlet påvirkede dage</div><div class="kpi-val" id="kpiAffected">–</div><div class="kpi-sub" id="kpiAffectedSub">Hovedpine + forvarsler + hale</div></div>
+      <div class="kpi-card"><div class="kpi-label">Rigtigt frie dage</div><div class="kpi-val" id="kpiFree">–</div><div class="kpi-sub">Ud af 30 dage</div></div>
+      <div class="kpi-card"><div class="kpi-label">Kapacitet på frie dage</div><div class="kpi-val" id="kpiCap">–</div><div class="kpi-sub" id="kpiPlanSub">Hverdagsfunktion mellem anfald</div></div>
+      <div class="kpi-card"><div class="kpi-label">Anfaldsmedicin</div><div class="kpi-val" id="kpiMed">–</div><div class="kpi-sub">Dage pr. måned</div></div>
     </div>
 
     <h3 style="font-size:1.2rem; color:var(--petrol); margin-bottom:8px;">Udvikling over måneder</h3>
@@ -331,7 +251,9 @@
 </main>
 
 <footer>
-  <div class="container">RechargeLife Lab · Migræne &amp; Hverdagsfunktion · 100 % lokal lagring i browseren</div>
+  <div class="container">
+    RechargeLife Lab &middot; <a href="index.html">Oversigt</a> &middot; <a href="https://rechargelife.dk">rechargelife.dk</a> &middot; <a href="cookie.html">Cookie- &amp; privatlivspolitik</a>
+  </div>
 </footer>
 
 <script>
@@ -354,20 +276,12 @@
       });
     });
   }
-
-  function loadData() {
-    try { entries = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch (_) { entries = []; }
-  }
-  function saveData() {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(entries)); } catch (_) {}
-  }
-
+  function loadData() { try { entries = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch (_) { entries = []; } }
+  function saveData() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(entries)); } catch (_) {} }
   function calcBreakdown(e) {
     const h = Math.min(30, Number(e.headacheDays) || 0);
-    const tailRaw = (Number(e.prodromeDays) || 0) + (Number(e.postdromeDays) || 0);
-    const tail = Math.min(30 - h, tailRaw);
-    const free = Math.max(0, 30 - h - tail);
-    return { h, tail, free, affected: h + tail };
+    const tail = Math.min(30 - h, (Number(e.prodromeDays) || 0) + (Number(e.postdromeDays) || 0));
+    return { h, tail, free: Math.max(0, 30 - h - tail), affected: h + tail };
   }
 
   function render() {
@@ -381,20 +295,10 @@
       if (trendChart) { trendChart.destroy(); trendChart = null; }
       return;
     }
-
     const latest = entries[entries.length - 1];
     const b = calcBreakdown(latest);
     document.getElementById('dashSubtitle').textContent = `Seneste periode: ${latest.month} · Sværhedsgrad ${latest.severity}/10 · Typisk varighed ${latest.duration} timer.`;
-
-    const hPct = (b.h / 30) * 100;
-    const tPct = (b.tail / 30) * 100;
-    const fPct = (b.free / 30) * 100;
-    document.getElementById('monthBar').innerHTML = `
-      ${b.h > 0 ? `<div class="seg-headache" style="width:${hPct}%;">${b.h} d</div>` : ''}
-      ${b.tail > 0 ? `<div class="seg-tail" style="width:${tPct}%;">${b.tail} d</div>` : ''}
-      ${b.free > 0 ? `<div class="seg-free" style="width:${fPct}%;">${b.free} d</div>` : ''}
-    `;
-
+    document.getElementById('monthBar').innerHTML = `${b.h > 0 ? `<div class="seg-headache" style="width:${(b.h/30)*100}%;">${b.h} d</div>` : ''}${b.tail > 0 ? `<div class="seg-tail" style="width:${(b.tail/30)*100}%;">${b.tail} d</div>` : ''}${b.free > 0 ? `<div class="seg-free" style="width:${(b.free/30)*100}%;">${b.free} d</div>` : ''}`;
     document.getElementById('kpiAffected').textContent = `${b.affected} dage`;
     document.getElementById('kpiAffectedSub').textContent = `${b.h} hovedpine + ${b.tail} forvarsel/hale`;
     document.getElementById('kpiFree').textContent = `${b.free} dage`;
@@ -409,29 +313,13 @@
       data: {
         labels: entries.map(e => e.month),
         datasets: [
-          {
-            label: 'Samlet påvirkede dage (hovedpine + hale)',
-            data: entries.map(e => calcBreakdown(e).affected),
-            borderColor: '#9E4742', backgroundColor: 'rgba(158, 71, 66, 0.12)',
-            yAxisID: 'y', tension: 0.25, borderWidth: 2.5
-          },
-          {
-            label: 'Selve hovedpinedage',
-            data: entries.map(e => calcBreakdown(e).h),
-            borderColor: '#A67638', borderDash: [5, 4],
-            yAxisID: 'y', tension: 0.25, borderWidth: 2
-          },
-          {
-            label: 'Kapacitet på migrænefri dage (%)',
-            data: entries.map(e => e.freeCapacity),
-            borderColor: '#2E6F5E', backgroundColor: 'rgba(46, 111, 94, 0.12)',
-            yAxisID: 'y1', tension: 0.25, borderWidth: 2.5
-          }
+          { label: 'Samlet påvirkede dage (hovedpine + hale)', data: entries.map(e => calcBreakdown(e).affected), borderColor: '#9E4742', backgroundColor: 'rgba(158, 71, 66, 0.12)', yAxisID: 'y', tension: 0.25, borderWidth: 2.5 },
+          { label: 'Selve hovedpinedage', data: entries.map(e => calcBreakdown(e).h), borderColor: '#A67638', borderDash: [5, 4], yAxisID: 'y', tension: 0.25, borderWidth: 2 },
+          { label: 'Kapacitet på migrænefri dage (%)', data: entries.map(e => e.freeCapacity), borderColor: '#2E6F5E', backgroundColor: 'rgba(46, 111, 94, 0.12)', yAxisID: 'y1', tension: 0.25, borderWidth: 2.5 }
         ]
       },
       options: {
-        responsive: true, maintainAspectRatio: false,
-        plugins: { legend: { position: 'bottom' } },
+        responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } },
         scales: {
           y: { type: 'linear', position: 'left', min: 0, max: 30, title: { display: true, text: 'Dage pr. måned' } },
           y1: { type: 'linear', position: 'right', min: 0, max: 100, grid: { drawOnChartArea: false }, title: { display: true, text: 'Kapacitet (%)' } }
@@ -443,21 +331,11 @@
       const idx = entries.length - 1 - revIdx;
       const br = calcBreakdown(e);
       const trigStr = e.triggers && e.triggers.length ? ` · Triggere: ${e.triggers.join(', ')}` : '';
-      return `<div class="history-item">
-        <div>
-          <strong>${e.month}</strong> ${e.sessions ? `· ${e.sessions} HBOT-sessioner` : ''}<br>
-          <span style="color:var(--muted);">Påvirkede: <strong>${br.affected} d</strong> (${br.h} hovedpine + ${br.tail} hale) · Frie dage: <strong>${br.free} d</strong> (${e.freeCapacity}% kapacitet) · Medicin: <strong>${e.medDays} d</strong>${trigStr}${e.note ? ' · ' + e.note : ''}</span>
-        </div>
-        <button type="button" class="btn btn-danger no-print" style="padding:5px 10px;font-size:0.74rem;" onclick="deleteEntry(${idx})">Slet</button>
-      </div>`;
+      return `<div class="history-item"><div><strong>${e.month}</strong> ${e.sessions ? `· ${e.sessions} HBOT-sessioner` : ''}<br><span style="color:var(--muted);">Påvirkede: <strong>${br.affected} d</strong> (${br.h} hovedpine + ${br.tail} hale) · Frie dage: <strong>${br.free} d</strong> (${e.freeCapacity}% kapacitet) · Medicin: <strong>${e.medDays} d</strong>${trigStr}${e.note ? ' · ' + e.note : ''}</span></div><button type="button" class="btn btn-danger no-print" style="padding:5px 10px;font-size:0.74rem;" onclick="deleteEntry(${idx})">Slet</button></div>`;
     }).join('');
   }
 
-  function deleteEntry(idx) {
-    entries.splice(idx, 1);
-    saveData();
-    render();
-  }
+  function deleteEntry(idx) { entries.splice(idx, 1); saveData(); render(); }
 
   document.getElementById('saveMonthBtn').addEventListener('click', () => {
     const entry = {
@@ -476,51 +354,29 @@
       note: document.getElementById('mNote').value.trim()
     };
     const existingIdx = entries.findIndex(x => x.month === entry.month);
-    if (existingIdx >= 0) entries[existingIdx] = entry;
-    else entries.push(entry);
-    saveData();
-    render();
+    if (existingIdx >= 0) entries[existingIdx] = entry; else entries.push(entry);
+    saveData(); render();
     document.getElementById('dashboardCard').scrollIntoView({ behavior: 'smooth' });
   });
 
   document.getElementById('demoBtn').addEventListener('click', () => {
     entries = [
-      {
-        month: '2026-09', headacheDays: 7, severity: 8, duration: 18, aura: 'Indimellem', sessions: 0,
-        prodromeDays: 3, postdromeDays: 6, medDays: 7, freeCapacity: 55, planFreedom: 2,
-        triggers: ['Søvn / døgnrytme', 'Stress / afspænding', 'Lys / skærm'], note: 'Baseline før opstart'
-      },
-      {
-        month: '2026-10', headacheDays: 5, severity: 7, duration: 12, aura: 'Indimellem', sessions: 10,
-        prodromeDays: 2, postdromeDays: 4, medDays: 5, freeCapacity: 70, planFreedom: 3,
-        triggers: ['Stress / afspænding', 'Vejrskift'], note: 'Halen føles kortere'
-      },
-      {
-        month: '2026-11', headacheDays: 3, severity: 5, duration: 8, aura: 'Nej', sessions: 20,
-        prodromeDays: 1, postdromeDays: 2, medDays: 3, freeCapacity: 85, planFreedom: 4,
-        triggers: ['Søvn / døgnrytme'], note: 'Tør planlægge weekender igen'
-      }
+      { month: '2026-09', headacheDays: 7, severity: 8, duration: 18, aura: 'Indimellem', sessions: 0, prodromeDays: 3, postdromeDays: 6, medDays: 7, freeCapacity: 55, planFreedom: 2, triggers: ['Søvn / døgnrytme', 'Stress / afspænding', 'Lys / skærm'], note: 'Baseline før opstart' },
+      { month: '2026-10', headacheDays: 5, severity: 7, duration: 12, aura: 'Indimellem', sessions: 10, prodromeDays: 2, postdromeDays: 4, medDays: 5, freeCapacity: 70, planFreedom: 3, triggers: ['Stress / afspænding', 'Vejrskift'], note: 'Halen føles kortere' },
+      { month: '2026-11', headacheDays: 3, severity: 5, duration: 8, aura: 'Nej', sessions: 20, prodromeDays: 1, postdromeDays: 2, medDays: 3, freeCapacity: 85, planFreedom: 4, triggers: ['Søvn / døgnrytme'], note: 'Tør planlægge weekender igen' }
     ];
-    saveData();
-    render();
+    saveData(); render();
   });
 
   document.getElementById('clearAllBtn').addEventListener('click', () => {
-    if (confirm('Vil du slette alle gemte migræne-registreringer på denne enhed?')) {
-      entries = [];
-      saveData();
-      render();
-    }
+    if (confirm('Vil du slette alle gemte migræne-registreringer på denne enhed?')) { entries = []; saveData(); render(); }
   });
-
   document.getElementById('darkToggleBtn').addEventListener('click', () => {
     const isDark = document.body.classList.toggle('dark-gentle');
     document.getElementById('darkToggleBtn').textContent = isDark ? 'Lys sand-visning' : 'Skånsom mørk visning';
   });
 
-  initForm();
-  loadData();
-  render();
+  initForm(); loadData(); render();
 </script>
 </body>
 </html>
