@@ -3149,6 +3149,65 @@
  'DBIL': { title: 'Direkte bilirubin', axis: 'Waste', note: 'Konjugeret bilirubin som afspejler leverens udskillelse.' }
  };
 
+ // Kendte fysiologiske Pandonia-intervaller (bruges som sikkerhedsnet mod OCR-fejl på billedbaserede PDF'er)
+ const PANDONIA_PHYSIOLOGICAL_RANGES = {
+ 'ALB':    { opt: [40.0, 49.0],   ref: [36.0, 49.0] },
+ 'ALP':    { opt: [45.0, 100.0],  ref: [35.0, 105.0] },
+ 'ALT':    { opt: [10.0, 30.0],   ref: [10.0, 70.0] },
+ 'ALAT':   { opt: [10.0, 30.0],   ref: [10.0, 70.0] },
+ 'AMY':    { opt: [30.0, 120.0],  ref: [25.0, 120.0] },
+ 'AST':    { opt: [10.0, 30.0],   ref: [10.0, 45.0] },
+ 'ASAT':   { opt: [10.0, 30.0],   ref: [10.0, 45.0] },
+ 'BAS%':   { opt: [0.0, 1.0],     ref: [0.0, 1.0] },
+ 'BUN':    { opt: [3.57, 5.36],   ref: [3.5, 8.1] },
+ 'CK':     { opt: [65.0, 135.0],  ref: [50.0, 370.0] },
+ 'CRP':    { opt: [0.0, 1.0],     ref: [0.0, 3.0] },
+ 'HS-CRP': { opt: [0.0, 1.0],     ref: [0.0, 3.0] },
+ 'CA':     { opt: [2.29, 2.52],   ref: [2.2, 2.55] },
+ 'CL-':    { opt: [100.0, 106.0], ref: [98.0, 108.0] },
+ 'CI-':    { opt: [100.0, 106.0], ref: [98.0, 108.0] },
+ 'CREA':   { opt: [75.1, 97.2],   ref: [60.0, 105.0] },
+ 'DBIL':   { opt: [1.71, 2.57],   ref: [1.495, 5.13] },
+ 'EOS%':   { opt: [0.0, 6.0],     ref: [0.0, 6.0] },
+ 'GGT':    { opt: [10.0, 30.0],   ref: [10.0, 115.0] },
+ 'GLU':    { opt: [4.16, 5.0],    ref: [4.16, 6.3] },
+ 'HCT':    { opt: [0.37, 0.44],   ref: [0.37, 0.5] },
+ 'HDL':    { opt: [1.29, 2.59],   ref: [1.0, 2.91] },
+ 'HGB':    { opt: [8.69, 9.62],   ref: [8.3, 10.5] },
+ 'HBA1C':  { opt: [20.0, 31.0],   ref: [20.0, 44.0] },
+ 'HB1AC':  { opt: [20.0, 31.0],   ref: [20.0, 44.0] },
+ 'K+':     { opt: [4.0, 4.5],     ref: [3.6, 4.6] },
+ 'LDL':    { opt: [0.0, 2.59],    ref: [0.0, 2.6] },
+ 'LYMP%':  { opt: [25.0, 40.0],   ref: [25.0, 45.0] },
+ 'MCH':    { opt: [1.67, 1.99],   ref: [1.67, 2.1] },
+ 'MCHC':   { opt: [19.8, 22.3],   ref: [19.7, 22.3] },
+ 'MCV':    { opt: [80.0, 100.0],  ref: [80.0, 100.0] },
+ 'MON%':   { opt: [4.0, 7.0],     ref: [3.25, 7.0] },
+ 'MPV':    { opt: [7.5, 11.5],    ref: [7.0, 11.5] },
+ 'NEU%':   { opt: [40.0, 60.0],   ref: [40.0, 70.0] },
+ 'NA+':    { opt: [135.0, 142.0], ref: [135.0, 145.0] },
+ 'PHOS':   { opt: [0.81, 1.13],   ref: [0.71, 1.53] },
+ 'PLT':    { opt: [150.0, 350.0], ref: [145.0, 350.0] },
+ 'PSA':    { opt: [0.0, 2.0],     ref: [0.0, 3.0] },
+ 'RBC':    { opt: [4.1, 5.6],     ref: [4.1, 5.7] },
+ 'RDW-CV': { opt: [11.7, 13.0],   ref: [11.7, 15.0] },
+ 'SHBG':   { opt: [50.0, 80.0],   ref: [13.0, 88.0] },
+ 'T':      { opt: [8.63, 31.76],  ref: [8.63, 32.0] },
+ 'T3':     { opt: [1.39, 2.59],   ref: [1.0, 2.6] },
+ 'TBIL':   { opt: [8.55, 15.39],  ref: [5.0, 25.0] },
+ 'TC':     { opt: [3.88, 5.69],   ref: [3.43, 5.69] },
+ 'TG':     { opt: [0.56, 1.13],   ref: [0.45, 2.6] },
+ 'TP':     { opt: [69.0, 81.0],   ref: [64.0, 81.0] },
+ 'TPOAB':  { opt: [0.0, 6.8],     ref: [0.0, 20.0] },
+ 'TSH':    { opt: [0.5, 2.5],     ref: [0.3, 4.5] },
+ 'VITD':   { opt: [75.0, 150.0],  ref: [50.0, 150.0] },
+ 'WBC':    { opt: [3.6, 6.0],     ref: [3.5, 10.0] },
+ 'FT':     { opt: [520.5, 777.3], ref: [229.0, 1072.0] },
+ 'FT4':    { opt: [12.87, 19.3],  ref: [11.5, 22.7] },
+ 'TCO2':   { opt: [25.0, 30.0],   ref: [23.0, 31.0] }
+ };
+
+
  // Realistiske Pandonia-eksempeldata på tværs af 3 datoer og alle 6 akser
  const DEMO_DATA = [
  // 2026-06-11
@@ -4060,20 +4119,56 @@
  // =========================================================================
  // PANDONIA PDF-PARSER + TABEL-MAPPER (CSV / Excel / Google Sheets)
  // =========================================================================
-function fixOcrDecimalIfNeeded(rawVal, val, opt, ref) {
- if (!Number.isFinite(val)) return { value: val, corrected: false };
- // Ret kun hvis OCR-teksten mangler decimaltegn (. eller ,)
- if (/[.,]/.test(String(rawVal || ''))) return { value: val, corrected: false };
+function fixOcrRangeWithBaseline(code, rangeObj, kind) {
+ const key = String(code || '').trim().toUpperCase();
+ const known = PANDONIA_PHYSIOLOGICAL_RANGES[key];
+ if (!known || !known[kind]) return { range: rangeObj, corrected: false };
 
- const rMin = Number.isFinite(ref.min) ? ref.min : (Number.isFinite(opt.min) ? opt.min : null);
- const rMax = Number.isFinite(ref.max) ? ref.max : (Number.isFinite(opt.max) ? opt.max : null);
+ const [kMin, kMax] = known[kind];
+ const curMin = rangeObj ? rangeObj.min : null;
+ const curMax = rangeObj ? rangeObj.max : null;
+
+ // Tjek om det OCR-aflæste interval ligger i den kendte fysiologiske størrelsesorden
+ const maxOk = Number.isFinite(curMax) && curMax > 0 && curMax <= kMax * 2.2 && curMax >= kMax * 0.35;
+ const minOk = Number.isFinite(curMin) && curMin >= 0 && curMin <= (kMin > 0 ? kMin * 2.2 : kMax * 0.5) && (!Number.isFinite(curMax) || curMin <= curMax);
+
+ if (maxOk && minOk) {
+ return { range: rangeObj, corrected: false };
+ }
+
+ // Forsøg at redde decimalpunktum i de aflæste grænser, ellers fald tilbage til kendt Pandonia-interval
+ const fixBound = (v, target) => {
+ if (!Number.isFinite(v)) return target;
+ if (target === 0) return v === 0 ? 0 : 0;
+ if (v >= target * 0.45 && v <= target * 1.8) return v;
+ for (const div of [10, 100, 1000]) {
+ const c = +(v / div).toFixed(3);
+ if (c >= target * 0.45 && c <= target * 1.8) return c;
+ }
+ return target;
+ };
+
+ let fMin = fixBound(curMin, kMin);
+ let fMax = fixBound(curMax, kMax);
+ if (fMin > fMax) { fMin = kMin; fMax = kMax; }
+ return { range: { min: fMin, max: fMax }, corrected: true };
+ }
+
+ function fixOcrDecimalIfNeeded(rawVal, val, opt, ref, code) {
+ if (!Number.isFinite(val)) return { value: val, corrected: false };
+
+ const key = String(code || '').trim().toUpperCase();
+ const known = PANDONIA_PHYSIOLOGICAL_RANGES[key];
+
+ const rMin = Number.isFinite(ref.min) ? ref.min : (known ? known.ref[0] : (Number.isFinite(opt.min) ? opt.min : null));
+ const rMax = Number.isFinite(ref.max) ? ref.max : (known ? known.ref[1] : (Number.isFinite(opt.max) ? opt.max : null));
  if (!Number.isFinite(rMax) || rMax <= 0) return { value: val, corrected: false };
 
- // Hvis værdien allerede er i et plausibelt område, rør den ikke
+ // Hvis værdien allerede er i et plausibelt fysiologisk område, rør den ikke
  if (val <= rMax * 2.2) return { value: val, corrected: false };
 
- const lowFloor = Number.isFinite(rMin) ? rMin * 0.45 : 0;
- const highCeil = rMax * 1.65;
+ const lowFloor = Number.isFinite(rMin) ? rMin * 0.40 : 0;
+ const highCeil = rMax * 1.75;
  const mid = ((Number.isFinite(rMin) ? rMin : 0) + rMax) / 2;
 
  let bestCand = null;
@@ -4205,15 +4300,24 @@ function fixOcrDecimalIfNeeded(rawVal, val, opt, ref) {
  if (!code || code.length > 18 || /^\d+$/.test(code)) continue;
 
  const unit = unitCol ? (assigned.get(unitCol.label) || '') : '';
- const opt = parseRange(optCol ? assigned.get(optCol.label) : '', null, null);
- const ref = parseRange(refCol ? assigned.get(refCol.label) : '', null, null);
+ const normMeta = cleanCodeAndUnit(code, unit, 0);
+ let opt = parseRange(optCol ? assigned.get(optCol.label) : '', null, null);
+ let ref = parseRange(refCol ? assigned.get(refCol.label) : '', null, null);
+ if (isOcr) {
+ const fixedOpt = fixOcrRangeWithBaseline(normMeta.code, opt, 'opt');
+ opt = fixedOpt.range;
+ if (fixedOpt.corrected) autoFixedCount++;
+ const fixedRef = fixOcrRangeWithBaseline(normMeta.code, ref, 'ref');
+ ref = fixedRef.range;
+ if (fixedRef.corrected) autoFixedCount++;
+ }
 
  for (const dCol of dateCols) {
  const rawVal = assigned.get(dCol.label);
  let val = parseDanishNumber(rawVal);
  if (!Number.isFinite(val)) continue;
  if (isOcr) {
- const fixed = fixOcrDecimalIfNeeded(rawVal, val, opt, ref);
+ const fixed = fixOcrDecimalIfNeeded(rawVal, val, opt, ref, normMeta.code);
  val = fixed.value;
  if (fixed.corrected) autoFixedCount++;
  }
