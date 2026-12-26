@@ -160,18 +160,34 @@
  color: var(--muted);
  }
 
- /* Diskret sammenklappelig import-skuffe */
+ /* Import pop-up modal */
  .import-drawer {
  display: none;
- background: rgba(255, 255, 255, 0.92);
- border: 1px solid rgba(148, 133, 123, 0.25);
- border-radius: 12px;
- padding: 16px 18px;
- margin-bottom: 18px;
+ position: fixed;
+ inset: 0;
+ z-index: 1400;
+ background: rgba(15, 23, 30, 0.62);
+ backdrop-filter: blur(3px);
+ align-items: center;
+ justify-content: center;
+ padding: 18px;
  }
 
  .import-drawer.open {
- display: block;
+ display: flex;
+ }
+
+ .import-drawer-inner {
+ background: #FAF9F6;
+ border: 1px solid rgba(148, 133, 123, 0.35);
+ border-radius: 18px;
+ box-shadow: 0 22px 54px rgba(1, 31, 46, 0.34);
+ padding: 24px 24px 22px;
+ width: 100%;
+ max-width: 780px;
+ max-height: 90vh;
+ overflow-y: auto;
+ position: relative;
  }
 
  .import-drawer-header {
@@ -2447,10 +2463,10 @@
  </div>
 
  <!-- Diskret sammenklappelig import-skuffe (skjult som standard når data er i fokus) -->
- <section class="import-drawer no-print" id="importDrawer">
+ <div class="import-drawer no-print" id="importDrawer" role="dialog" aria-modal="true" aria-label="Indlæs data"><div class="import-drawer-inner">
  <div class="import-drawer-header">
  <span class="import-drawer-title">Indlæs ny Pandonia-rapport, CSV eller regneark</span>
- <button type="button" class="btn btn-ghost btn-sm" id="closeImportBtn">Skjul</button>
+ <button type="button" class="btn btn-ghost btn-sm" id="closeImportBtn" aria-label="Luk vindue">Luk &times;</button>
  </div>
 
  <div class="upload-grid">
@@ -2475,7 +2491,7 @@
  </div>
  </div>
  </div>
- </section>
+ </div></div>
 
  <!-- Panel til at hente, omdøbe, redigere og slette tidligere gemte datasæt -->
  <section class="datasets-drawer no-print" id="datasetsDrawer">
@@ -4778,8 +4794,7 @@ function fixOcrDecimalIfNeeded(rawVal, val, opt, ref) {
  </div>`;
 
  document.getElementById('emptyOpenImportBtn').addEventListener('click', () => {
- importDrawer.classList.add('open');
- importDrawer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+ openImportModal();
  });
  document.getElementById('emptyDemoBtn').addEventListener('click', loadDemoDataset);
  }
@@ -5380,12 +5395,20 @@ function fixOcrDecimalIfNeeded(rawVal, val, opt, ref) {
  // =========================================================================
  // EVENT LISTENERS
  // =========================================================================
- document.getElementById('toggleImportBtn').addEventListener('click', () => {
+ function openImportModal() {
  datasetsDrawer.classList.remove('open');
- importDrawer.classList.toggle('open');
- });
- document.getElementById('closeImportBtn').addEventListener('click', () => {
+ importDrawer.classList.add('open');
+ }
+ function closeImportModal() {
  importDrawer.classList.remove('open');
+ }
+ document.getElementById('toggleImportBtn').addEventListener('click', openImportModal);
+ document.getElementById('closeImportBtn').addEventListener('click', closeImportModal);
+ importDrawer.addEventListener('click', (e) => {
+ if (e.target === importDrawer) closeImportModal();
+ });
+ document.addEventListener('keydown', (e) => {
+ if (e.key === 'Escape' && importDrawer.classList.contains('open')) closeImportModal();
  });
 
  document.getElementById('toggleDatasetsBtn').addEventListener('click', () => {
@@ -5425,8 +5448,7 @@ function fixOcrDecimalIfNeeded(rawVal, val, opt, ref) {
  e.target.value = '';
  if (!val) return;
  if (val === 'action:import') {
- importDrawer.classList.add('open');
- importDrawer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+ openImportModal();
  } else if (val === 'action:demo') {
  loadDemoDataset();
  } else if (val.startsWith('ds:')) {
@@ -5543,15 +5565,36 @@ function fixOcrDecimalIfNeeded(rawVal, val, opt, ref) {
  grip:  { kg:   { min: 10, max: 80, step: 1, val: 48 },          lbs:  { min: 22, max: 176, step: 1, val: 105 } }
  };
 
- function switchLabTab(tabName) {
+ function switchLabTab(tabName, updateHash = true) {
  const isAttia = (tabName === 'attia');
- document.getElementById('dashboardSection').style.display = isAttia ? 'none' : 'block';
- document.getElementById('attiaSection').style.display = isAttia ? 'block' : 'none';
- document.getElementById('tabBtnPandonia').classList.toggle('active', !isAttia);
- document.getElementById('tabBtnAttia').classList.toggle('active', isAttia);
- document.getElementById('tabBtnPandonia').setAttribute('aria-selected', String(!isAttia));
- document.getElementById('tabBtnAttia').setAttribute('aria-selected', String(isAttia));
+ const dashEl = document.getElementById('dashboardSection');
+ const attiaEl = document.getElementById('attiaSection');
+ const btnP = document.getElementById('tabBtnPandonia');
+ const btnA = document.getElementById('tabBtnAttia');
+ if (dashEl) dashEl.style.display = isAttia ? 'none' : 'block';
+ if (attiaEl) attiaEl.style.display = isAttia ? 'block' : 'none';
+ if (btnP) { btnP.classList.toggle('active', !isAttia); btnP.setAttribute('aria-selected', String(!isAttia)); }
+ if (btnA) { btnA.classList.toggle('active', isAttia); btnA.setAttribute('aria-selected', String(isAttia)); }
+ if (updateHash && window.history && window.history.replaceState) {
+ const targetHash = isAttia ? '#attia' : '';
+ window.history.replaceState(null, '', window.location.pathname + window.location.search + targetHash);
  }
+ }
+
+ function applyRouteFromHash() {
+ const h = (window.location.hash || '').toLowerCase();
+ if (h === '#attia') {
+ switchLabTab('attia', false);
+ window.scrollTo({ top: 0, behavior: 'auto' });
+ } else if (h === '#longevitycard') {
+ switchLabTab('pandonia', false);
+ setTimeout(() => {
+ const el = document.getElementById('longevityCard');
+ if (el) el.scrollIntoView({ behavior: 'smooth' });
+ }, 120);
+ }
+ }
+ window.addEventListener('hashchange', applyRouteFromHash);
 
  document.querySelectorAll('.lab-tab-btn').forEach(btn => {
  btn.addEventListener('click', () => switchLabTab(btn.dataset.tab));
@@ -6223,7 +6266,11 @@ function fixOcrDecimalIfNeeded(rawVal, val, opt, ref) {
 
  loadLongevityMeta();
 
- // Initialisering ved sideindlæsning: hent gemte datasæt og start automatisk med det seneste datasæt
+ // Initialisering ved sideindlæsning: skift straks til korrekt fane ud fra URL-hash (#attia / #longevityCard)
+ applyRouteFromHash();
+
+ // Hent gemte datasæt og start automatisk med det seneste datasæt (beskyttet så fejl aldrig blokerer UI)
+ try {
  loadSavedDatasetsFromStorage();
  if (window.savedDatasets.length > 0) {
  window.savedDatasets.sort((a, b) => (b.updatedAt || '').localeCompare(a.updatedAt || ''));
@@ -6231,14 +6278,12 @@ function fixOcrDecimalIfNeeded(rawVal, val, opt, ref) {
  } else {
  renderDashboard();
  }
- if (window.location.hash === '#attia') {
- switchLabTab('attia');
- } else if (window.location.hash === '#longevityCard') {
- setTimeout(() => {
- const el = document.getElementById('longevityCard');
- if (el) el.scrollIntoView({ behavior: 'smooth' });
- }, 150);
+ } catch (initErr) {
+ console.error('Fejl under opstart af RechargeLife Lab:', initErr);
  }
+
+ // Gentag hash-routing efter opstart så den visuelle visning altid matcher linket
+ applyRouteFromHash();
 </script>
 
 <!-- Fast kontakt-knap nederst til højre -->
