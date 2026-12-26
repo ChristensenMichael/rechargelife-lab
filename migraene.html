@@ -73,6 +73,271 @@
   color: #FFFFFF;
 }
 
+    
+/* =========================================================================
+   TO-SPORET TRAGT (FUNNEL CTA) & GDPR-SIKKER KONTAKT-MODAL
+   ========================================================================= */
+.rl-funnel-card {
+  background: linear-gradient(135deg, #013F58 0%, #025170 100%);
+  color: #FFFFFF;
+  border-radius: 16px;
+  padding: 28px 26px;
+  margin: 26px 0 10px;
+  box-shadow: 0 10px 28px rgba(1, 63, 88, 0.18);
+  border: 1px solid rgba(182, 204, 215, 0.28);
+}
+.rl-funnel-kicker {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #B6CCD7;
+  margin-bottom: 6px;
+}
+.rl-funnel-card h2 {
+  font-family: 'Belleza', Georgia, serif;
+  font-size: 1.65rem;
+  font-weight: 400;
+  color: #FFFFFF;
+  margin: 0 0 8px 0;
+}
+.rl-funnel-card p {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.92rem;
+  line-height: 1.55;
+  margin: 0 0 18px 0;
+  max-width: 760px;
+}
+.rl-funnel-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 18px;
+}
+@media (max-width: 820px) {
+  .rl-funnel-steps { grid-template-columns: 1fr; }
+}
+.rl-funnel-step {
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(182, 204, 215, 0.25);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.92);
+}
+.rl-funnel-step strong {
+  display: block;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #B6CCD7;
+  margin-bottom: 4px;
+}
+.rl-funnel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.rl-fbtn {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 10px 18px;
+  border-radius: 999px;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: all 0.16s ease;
+}
+.rl-fbtn-white {
+  background: #FFFFFF;
+  color: #013F58;
+}
+.rl-fbtn-white:hover {
+  background: #E0DFD8;
+}
+.rl-fbtn-outline {
+  background: transparent;
+  color: #FFFFFF;
+  border-color: rgba(182, 204, 215, 0.7);
+}
+.rl-fbtn-outline:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+.rl-funnel-note {
+  font-size: 0.74rem;
+  color: rgba(182, 204, 215, 0.92);
+  margin-top: 12px;
+}
+
+/* Fast kontakt-knap nederst til højre */
+.rl-fab-contact {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 900;
+  background: #013F58;
+  color: #FFFFFF;
+  border: 1.5px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  padding: 12px 20px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(1, 45, 64, 0.32);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.rl-fab-contact:hover {
+  background: #012D40;
+  transform: translateY(-2px);
+}
+
+/* GDPR-sikker kontakt-modal */
+.rl-cmodal-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1500;
+  background: rgba(15, 23, 30, 0.62);
+  backdrop-filter: blur(3px);
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+.rl-cmodal-backdrop.open {
+  display: flex;
+}
+.rl-cmodal-box {
+  background: #FAF9F6;
+  color: #151F28;
+  width: 100%;
+  max-width: 500px;
+  border-radius: 18px;
+  border: 1px solid #E0DFD8;
+  box-shadow: 0 22px 54px rgba(1, 31, 46, 0.34);
+  padding: 28px 26px 24px;
+  position: relative;
+  max-height: 92vh;
+  overflow-y: auto;
+}
+.rl-cmodal-close {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  background: transparent;
+  border: none;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: #55626E;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 8px;
+}
+.rl-cmodal-close:hover {
+  background: rgba(1, 63, 88, 0.08);
+  color: #013F58;
+}
+.rl-cmodal-kicker {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #94857B;
+  margin-bottom: 4px;
+}
+.rl-cmodal-box h3 {
+  font-family: 'Belleza', Georgia, serif;
+  font-size: 1.65rem;
+  color: #013F58;
+  margin: 0 0 6px 0;
+}
+.rl-cmodal-sub {
+  font-size: 0.86rem;
+  color: #55626E;
+  margin: 0 0 14px 0;
+  line-height: 1.5;
+}
+.rl-cmodal-gdpr {
+  background: rgba(182, 204, 215, 0.25);
+  border-left: 3px solid #013F58;
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-size: 0.77rem;
+  color: #151F28;
+  margin-bottom: 14px;
+  line-height: 1.45;
+}
+.rl-cmodal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+.rl-cmodal-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+@media (max-width: 520px) {
+  .rl-cmodal-row { grid-template-columns: 1fr; }
+}
+.rl-cmodal-field label {
+  display: block;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #55626E;
+  margin-bottom: 4px;
+}
+.rl-cmodal-field input,
+.rl-cmodal-field textarea {
+  width: 100%;
+  padding: 9px 11px;
+  border-radius: 9px;
+  border: 1px solid rgba(148, 133, 123, 0.48);
+  background: #FFFFFF;
+  color: #151F28;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.88rem;
+  outline: none;
+}
+.rl-cmodal-field input:focus,
+.rl-cmodal-field textarea:focus {
+  border-color: #013F58;
+}
+.rl-cmodal-submit {
+  width: 100%;
+  background: #013F58;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 999px;
+  padding: 12px 18px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 4px;
+  transition: background 0.16s ease;
+}
+.rl-cmodal-submit:hover {
+  background: #012D40;
+}
+.rl-cmodal-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
     main { padding: 24px 0 60px; }
     .card { background: var(--card-bg); border: 1px solid rgba(148,133,123,0.28); border-radius: var(--radius); box-shadow: var(--shadow); padding: 24px; margin-bottom: 22px; }
     .section-title { font-size: 1.5rem; color: var(--petrol); margin-bottom: 6px; }
@@ -90,7 +355,6 @@
     body.dark-gentle .btn-secondary { color: var(--blue-gray); border-color: var(--blue-gray); }
     .btn-subtle { background: var(--sand); color: var(--ink); }
     .btn-danger { background: var(--alert-bg); color: var(--alert); border-color: rgba(158,71,66,0.35); }
-
     .form-section-title {
       font-family: 'Montserrat', sans-serif; font-size: 0.8rem; font-weight: 700;
       text-transform: uppercase; letter-spacing: 0.08em; color: var(--petrol);
@@ -115,7 +379,6 @@
       color: var(--ink); cursor: pointer; user-select: none;
     }
     .trigger-chip.active { background: var(--petrol); color: var(--white); border-color: var(--petrol); }
-
     .month-bar-wrap { margin: 16px 0 22px; }
     .month-bar { display: flex; height: 28px; border-radius: 999px; overflow: hidden; background: var(--sand); border: 1px solid rgba(148,133,123,0.3); }
     .seg-headache { background: var(--alert); color: #fff; font-size: 0.75rem; font-weight: 700; display: flex; align-items: center; justify-content: center; }
@@ -123,7 +386,6 @@
     .seg-free { background: var(--ok); color: #fff; font-size: 0.75rem; font-weight: 700; display: flex; align-items: center; justify-content: center; }
     .bar-legend { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 8px; font-size: 0.8rem; color: var(--muted); }
     .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-right: 5px; }
-
     .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px; }
     @media (max-width: 760px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
     .kpi-card { background: var(--sand-light); border: 1px solid rgba(148,133,123,0.25); border-radius: 12px; padding: 14px 16px; }
@@ -131,7 +393,6 @@
     .kpi-val { font-family: 'Belleza', serif; font-size: 1.9rem; color: var(--petrol); line-height: 1.1; }
     body.dark-gentle .kpi-val { color: var(--blue-gray); }
     .kpi-sub { font-size: 0.76rem; color: var(--muted); margin-top: 4px; }
-
     .chart-box { position: relative; height: 300px; width: 100%; }
     .history-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
     .history-item {
@@ -248,6 +509,37 @@
       Bemærk: Dette værktøj er et personligt sporingsredskab til at synliggøre hele migrænecyklussen og hverdagsfunktionen – ikke medicinsk rådgivning eller behandling. Tag gerne PDF-oversigten med til din læge eller neurolog.
     </div>
   </section>
+
+  
+  <!-- To-sporet tragt (Funnel CTA) – 100 % GDPR-sikker -->
+  <section class="rl-funnel-card no-print" aria-label="Næste skridt hos RechargeLife">
+    <div class="rl-funnel-kicker">Næste skridt · RechargeLife Hillerød &amp; RecoveryExpressen</div>
+    <h2>Vil du tale om, hvordan du kan støtte din restitution mellem anfaldene?</h2>
+    <p>Gem Månedens Reelle Regnskab som PDF (også oplagt til din læge eller neurolog), og book en uforpligtende samtale om mulighederne hos RechargeLife.</p>
+    <div class="rl-funnel-steps">
+      <div class="rl-funnel-step">
+        <strong>1. Gem din PDF lokalt</strong>
+        Dine tal forbliver 100 % på din egen enhed – gem oversigten som PDF med ét klik.
+      </div>
+      <div class="rl-funnel-step">
+        <strong>2. Book afklarende samtale</strong>
+        Book en uforpligtende samtale via EasyPractice og tag PDF&apos;en med (eller upload den sikkert i klientportalen).
+      </div>
+      <div class="rl-funnel-step">
+        <strong>3. Eller bliv ringet op</strong>
+        Skriv dit navn og nummer i kontaktfeltet – så vender vi tilbage og hjælper dig videre.
+      </div>
+    </div>
+    <div class="rl-funnel-actions">
+      <button type="button" class="rl-fbtn rl-fbtn-outline" onclick="window.print()">1. Gem oversigt som PDF</button>
+      <a href="https://system.easypractice.net/book/rechargelife" target="_blank" rel="noopener noreferrer" class="rl-fbtn rl-fbtn-white">2. Book afklarende samtale ↗</a>
+      <button type="button" class="rl-fbtn rl-fbtn-outline" onclick="openRlLabContactModal()">Bliv ringet op / Kontakt os</button>
+    </div>
+    <div class="rl-funnel-note">
+      Samtalen er uforpligtende og fokuserer på, hvordan et HBOT- eller restitutionsforløb kan støtte dig (ikke lægefaglig diagnostik).
+    </div>
+  </section>
+
 </main>
 
 <footer>
@@ -378,5 +670,97 @@
 
   initForm(); loadData(); render();
 </script>
+
+<!-- Fast kontakt-knap nederst til højre -->
+<button type="button" class="rl-fab-contact no-print" onclick="openRlLabContactModal()">Kontakt os</button>
+
+<!-- GDPR-sikker kontakt-modal (sender ingen helbredsdata) -->
+<div class="rl-cmodal-backdrop no-print" id="rlLabContactModal" role="dialog" aria-modal="true" aria-labelledby="rlLabContactTitle">
+  <div class="rl-cmodal-box">
+    <button type="button" class="rl-cmodal-close" id="rlLabContactClose" aria-label="Luk kontaktvindue">&times;</button>
+    <div class="rl-cmodal-kicker">Uforpligtende dialog · RechargeLife</div>
+    <h3 id="rlLabContactTitle">Bliv ringet op eller skriv til os</h3>
+    <p class="rl-cmodal-sub">Vil du høre, hvordan et HBOT- eller restitutionsforløb kan støtte dig? Efterlad dine kontaktoplysninger, så vender vi tilbage hurtigst muligt.</p>
+    <div class="rl-cmodal-gdpr">
+      <strong>Privatliv (GDPR):</strong> Dine tal fra værktøjet sendes <strong>ikke</strong> med herfra. Undlad venligst at skrive CPR-nummer eller følsomme blodtal/diagnoser i beskedfeltet – del i stedet din PDF-oversigt sikkert via EasyPractice eller ved samtalen.
+    </div>
+    <form id="rlLabContactForm" class="rl-cmodal-form" action="https://formspree.io/f/xkjjldqw" method="POST">
+      <input type="hidden" name="_subject" value="Henvendelse fra RechargeLife Lab (lab.rechargelife.dk – Migræne & Hverdagsfunktion)" />
+      <input type="hidden" name="Side_Kilde" id="rlLabContactSource" value="lab.rechargelife.dk – Migræne & Hverdagsfunktion" />
+      <div class="rl-cmodal-field">
+        <label for="rlcNavn">Navn</label>
+        <input id="rlcNavn" name="Navn" type="text" maxlength="100" required placeholder="Dit navn" />
+      </div>
+      <div class="rl-cmodal-row">
+        <div class="rl-cmodal-field">
+          <label for="rlcTlf">Telefon</label>
+          <input id="rlcTlf" name="Telefon" type="tel" maxlength="25" required placeholder="F.eks. 12 34 56 78" />
+        </div>
+        <div class="rl-cmodal-field">
+          <label for="rlcEmail">E-mail</label>
+          <input id="rlcEmail" name="Email" type="email" maxlength="100" required placeholder="din@email.dk" />
+        </div>
+      </div>
+      <div class="rl-cmodal-field">
+        <label for="rlcBesked">Kort besked (uden følsomme helbredsdata)</label>
+        <textarea id="rlcBesked" name="Kommentar" rows="3" maxlength="800" required placeholder="F.eks. Jeg vil gerne ringes op for en uforpligtende snak om forløb hos RechargeLife..."></textarea>
+      </div>
+      <button type="submit" class="rl-cmodal-submit" id="rlLabContactSubmit">Send forespørgsel</button>
+    </form>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const modal = document.getElementById('rlLabContactModal');
+    const closeBtn = document.getElementById('rlLabContactClose');
+    const form = document.getElementById('rlLabContactForm');
+    const sourceInput = document.getElementById('rlLabContactSource');
+    if (!modal || !form) return;
+
+    window.openRlLabContactModal = function () {
+      
+      sourceInput.value = 'lab.rechargelife.dk – Migræne & Hverdagsfunktion';
+    
+      modal.classList.add('open');
+      const first = document.getElementById('rlcNavn');
+      if (first) setTimeout(() => first.focus(), 60);
+    };
+
+    function closeModal() {
+      modal.classList.remove('open');
+    }
+
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('rlLabContactSubmit');
+      const orig = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Sender...';
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { 'Accept': 'application/json' }
+        });
+        if (res.ok) {
+          form.innerHTML = '<div style="padding:16px;background:#E5F0EC;color:#2E6F5E;border-radius:12px;font-size:0.9rem;"><strong>Tak for din besked!</strong><br>Vi har modtaget din henvendelse og vender tilbage hurtigst muligt.</div>';
+          setTimeout(closeModal, 2600);
+        } else {
+          btn.disabled = false;
+          btn.textContent = orig;
+        }
+      } catch (_) {
+        btn.disabled = false;
+        btn.textContent = orig;
+      }
+    });
+  })();
+</script>
+
 </body>
 </html>

@@ -2111,97 +2111,300 @@
   color: #FFFFFF;
 }
 
-/* Longevity & Biologisk Alder (PhenoAge, TyG, BRI/WHtR) */
-#longevityCard {
-  border-top: 4px solid var(--petrol);
+/* =========================================================================
+   TO-SPORET TRAGT (FUNNEL CTA) & GDPR-SIKKER KONTAKT-MODAL
+   ========================================================================= */
+.rl-funnel-card {
+  background: linear-gradient(135deg, #013F58 0%, #025170 100%);
+  color: #FFFFFF;
+  border-radius: 16px;
+  padding: 28px 26px;
+  margin: 26px 0 10px;
+  box-shadow: 0 10px 28px rgba(1, 63, 88, 0.18);
+  border: 1px solid rgba(182, 204, 215, 0.28);
 }
-.longevity-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
+.rl-funnel-kicker {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #B6CCD7;
+  margin-bottom: 6px;
+}
+.rl-funnel-card h2 {
+  font-family: 'Belleza', Georgia, serif;
+  font-size: 1.65rem;
+  font-weight: 400;
+  color: #FFFFFF;
+  margin: 0 0 8px 0;
+}
+.rl-funnel-card p {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.92rem;
+  line-height: 1.55;
+  margin: 0 0 18px 0;
+  max-width: 760px;
+}
+.rl-funnel-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
   gap: 12px;
-  margin-bottom: 16px;
+  margin-bottom: 18px;
 }
-.longevity-inputs {
+@media (max-width: 820px) {
+  .rl-funnel-steps { grid-template-columns: 1fr; }
+}
+.rl-funnel-step {
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(182, 204, 215, 0.25);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.92);
+}
+.rl-funnel-step strong {
+  display: block;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #B6CCD7;
+  margin-bottom: 4px;
+}
+.rl-funnel-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
   align-items: center;
 }
-.longevity-inline-field {
+.rl-fbtn {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 10px 18px;
+  border-radius: 999px;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1.5px solid transparent;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  background: var(--sand-light);
-  border: 1px solid rgba(148, 133, 123, 0.35);
+  gap: 7px;
+  transition: all 0.16s ease;
+}
+.rl-fbtn-white {
+  background: #FFFFFF;
+  color: #013F58;
+}
+.rl-fbtn-white:hover {
+  background: #E0DFD8;
+}
+.rl-fbtn-outline {
+  background: transparent;
+  color: #FFFFFF;
+  border-color: rgba(182, 204, 215, 0.7);
+}
+.rl-fbtn-outline:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+.rl-funnel-note {
+  font-size: 0.74rem;
+  color: rgba(182, 204, 215, 0.92);
+  margin-top: 12px;
+}
+
+/* Fast kontakt-knap nederst til højre */
+.rl-fab-contact {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 900;
+  background: #013F58;
+  color: #FFFFFF;
+  border: 1.5px solid rgba(255, 255, 255, 0.28);
   border-radius: 999px;
-  padding: 5px 12px;
-  font-size: 0.8rem;
-  color: var(--petrol);
+  padding: 12px 20px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.78rem;
   font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(1, 45, 64, 0.32);
+  transition: transform 0.15s ease, background 0.15s ease;
 }
-.longevity-inline-field input {
-  width: 64px;
-  border: 1px solid rgba(1, 63, 88, 0.3);
-  border-radius: 6px;
-  padding: 3px 6px;
-  font-size: 0.85rem;
-  font-family: inherit;
-  color: var(--ink);
-  background: var(--white);
-  text-align: center;
+.rl-fab-contact:hover {
+  background: #012D40;
+  transform: translateY(-2px);
 }
-.longevity-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 14px;
+
+/* GDPR-sikker kontakt-modal */
+.rl-cmodal-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1500;
+  background: rgba(15, 23, 30, 0.62);
+  backdrop-filter: blur(3px);
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
 }
-@media (max-width: 860px) {
-  .longevity-grid { grid-template-columns: 1fr; }
-}
-.longevity-tile {
-  background: var(--sand-light);
-  border: 1px solid rgba(148, 133, 123, 0.26);
-  border-radius: 12px;
-  padding: 16px 18px;
+.rl-cmodal-backdrop.open {
   display: flex;
-  flex-direction: column;
-  gap: 6px;
 }
-.longevity-tile.opt { border-left: 4px solid var(--status-opt); }
-.longevity-tile.ref { border-left: 4px solid var(--status-ref); }
-.longevity-tile.out { border-left: 4px solid var(--status-out); }
-.longevity-tile-kicker {
+.rl-cmodal-box {
+  background: #FAF9F6;
+  color: #151F28;
+  width: 100%;
+  max-width: 500px;
+  border-radius: 18px;
+  border: 1px solid #E0DFD8;
+  box-shadow: 0 22px 54px rgba(1, 31, 46, 0.34);
+  padding: 28px 26px 24px;
+  position: relative;
+  max-height: 92vh;
+  overflow-y: auto;
+}
+.rl-cmodal-close {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  background: transparent;
+  border: none;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: #55626E;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 8px;
+}
+.rl-cmodal-close:hover {
+  background: rgba(1, 63, 88, 0.08);
+  color: #013F58;
+}
+.rl-cmodal-kicker {
   font-family: 'Montserrat', sans-serif;
   font-size: 0.68rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--muted);
+  letter-spacing: 0.12em;
+  color: #94857B;
+  margin-bottom: 4px;
 }
-.longevity-tile-val {
-  font-family: 'Belleza', serif;
-  font-size: 2rem;
-  line-height: 1.1;
-  color: var(--petrol);
+.rl-cmodal-box h3 {
+  font-family: 'Belleza', Georgia, serif;
+  font-size: 1.65rem;
+  color: #013F58;
+  margin: 0 0 6px 0;
 }
-.longevity-tile-badge {
-  display: inline-block;
-  width: fit-content;
-  font-size: 0.72rem;
-  font-weight: 600;
-  padding: 2px 9px;
+.rl-cmodal-sub {
+  font-size: 0.86rem;
+  color: #55626E;
+  margin: 0 0 14px 0;
+  line-height: 1.5;
+}
+.rl-cmodal-gdpr {
+  background: rgba(182, 204, 215, 0.25);
+  border-left: 3px solid #013F58;
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-size: 0.77rem;
+  color: #151F28;
+  margin-bottom: 14px;
+  line-height: 1.45;
+}
+.rl-cmodal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+.rl-cmodal-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+@media (max-width: 520px) {
+  .rl-cmodal-row { grid-template-columns: 1fr; }
+}
+.rl-cmodal-field label {
+  display: block;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #55626E;
+  margin-bottom: 4px;
+}
+.rl-cmodal-field input,
+.rl-cmodal-field textarea {
+  width: 100%;
+  padding: 9px 11px;
+  border-radius: 9px;
+  border: 1px solid rgba(148, 133, 123, 0.48);
+  background: #FFFFFF;
+  color: #151F28;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.88rem;
+  outline: none;
+}
+.rl-cmodal-field input:focus,
+.rl-cmodal-field textarea:focus {
+  border-color: #013F58;
+}
+.rl-cmodal-submit {
+  width: 100%;
+  background: #013F58;
+  color: #FFFFFF;
+  border: none;
   border-radius: 999px;
+  padding: 12px 18px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 4px;
+  transition: background 0.16s ease;
 }
+.rl-cmodal-submit:hover {
+  background: #012D40;
+}
+.rl-cmodal-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Longevity & Biologisk Alder (PhenoAge, TyG, BRI/WHtR) */
+#longevityCard { border-top: 4px solid var(--petrol); }
+.longevity-header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.longevity-inputs { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.longevity-inline-field {
+  display: inline-flex; align-items: center; gap: 6px; background: var(--sand-light);
+  border: 1px solid rgba(148, 133, 123, 0.35); border-radius: 999px;
+  padding: 5px 12px; font-size: 0.8rem; color: var(--petrol); font-weight: 600;
+}
+.longevity-inline-field input {
+  width: 64px; border: 1px solid rgba(1, 63, 88, 0.3); border-radius: 6px;
+  padding: 3px 6px; font-size: 0.85rem; font-family: inherit; color: var(--ink);
+  background: var(--white); text-align: center;
+}
+.longevity-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+@media (max-width: 860px) { .longevity-grid { grid-template-columns: 1fr; } }
+.longevity-tile {
+  background: var(--sand-light); border: 1px solid rgba(148, 133, 123, 0.26);
+  border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px;
+}
+.longevity-tile.opt { border-left: 4px solid var(--status-opt); }
+.longevity-tile.ref { border-left: 4px solid var(--status-ref); }
+.longevity-tile.out { border-left: 4px solid var(--status-out); }
+.longevity-tile-kicker { font-family: 'Montserrat', sans-serif; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.longevity-tile-val { font-family: 'Belleza', serif; font-size: 2rem; line-height: 1.1; color: var(--petrol); }
+.longevity-tile-badge { display: inline-block; width: fit-content; font-size: 0.72rem; font-weight: 600; padding: 2px 9px; border-radius: 999px; }
 .longevity-tile-badge.opt { background: var(--status-opt-bg); color: var(--status-opt); }
 .longevity-tile-badge.ref { background: var(--status-ref-bg); color: var(--status-ref); }
 .longevity-tile-badge.out { background: var(--status-out-bg); color: var(--status-out); }
-.longevity-tile-desc {
-  font-size: 0.8rem;
-  color: var(--muted);
-  line-height: 1.45;
-}
+.longevity-tile-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.45; }
 
 @media print {
  header { background: var(--white) !important; color: var(--ink) !important; border-bottom: 2px solid var(--petrol); }
@@ -2745,6 +2948,36 @@
  </div>
  </section>
  </div>
+
+  <!-- To-sporet tragt (Funnel CTA) – 100 % GDPR-sikker -->
+  <section class="rl-funnel-card no-print" aria-label="Næste skridt hos RechargeLife">
+    <div class="rl-funnel-kicker">Næste skridt · RechargeLife Hillerød &amp; RecoveryExpressen</div>
+    <h2>Vil du omsætte dine blodtal til en konkret plan for energi og restitution?</h2>
+    <p>Gem din oversigt som PDF, og book en uforpligtende samtale om, hvordan et struktureret HBOT-, rødlys- eller hydrogenforløb kan støtte dine mål.</p>
+    <div class="rl-funnel-steps">
+      <div class="rl-funnel-step">
+        <strong>1. Gem din PDF lokalt</strong>
+        Dine tal forbliver 100 % på din egen enhed – gem oversigten som PDF med ét klik.
+      </div>
+      <div class="rl-funnel-step">
+        <strong>2. Book afklarende samtale</strong>
+        Book en uforpligtende samtale via EasyPractice og tag PDF&apos;en med (eller upload den sikkert i klientportalen).
+      </div>
+      <div class="rl-funnel-step">
+        <strong>3. Eller bliv ringet op</strong>
+        Skriv dit navn og nummer i kontaktfeltet – så vender vi tilbage og hjælper dig videre.
+      </div>
+    </div>
+    <div class="rl-funnel-actions">
+      <button type="button" class="rl-fbtn rl-fbtn-outline" onclick="window.print()">1. Gem oversigt som PDF</button>
+      <a href="https://system.easypractice.net/book/rechargelife" target="_blank" rel="noopener noreferrer" class="rl-fbtn rl-fbtn-white">2. Book afklarende samtale ↗</a>
+      <button type="button" class="rl-fbtn rl-fbtn-outline" onclick="openRlLabContactModal()">Bliv ringet op / Kontakt os</button>
+    </div>
+    <div class="rl-funnel-note">
+      Samtalen er uforpligtende og fokuserer på, hvordan et HBOT- eller restitutionsforløb kan støtte dig (ikke lægefaglig diagnostik).
+    </div>
+  </section>
+
 </main>
 
 
@@ -3189,14 +3422,6 @@
  importDrawer.classList.remove('open');
  refreshDatasetUI();
  renderDashboard();
- }
- if (window.location.hash === '#attia') {
- switchLabTab('attia');
- } else if (window.location.hash === '#longevityCard') {
- setTimeout(() => {
- const el = document.getElementById('longevityCard');
- if (el) el.scrollIntoView({ behavior: 'smooth' });
- }, 150);
  }
 
  function destroyAreaCharts() {
@@ -4673,14 +4898,6 @@ function fixOcrDecimalIfNeeded(rawVal, val, opt, ref) {
  activeAxis = btn.dataset.ax;
  if (activeAxis !== 'Alle') expandedAxes.add(activeAxis);
  renderDashboard();
- }
- if (window.location.hash === '#attia') {
- switchLabTab('attia');
- } else if (window.location.hash === '#longevityCard') {
- setTimeout(() => {
- const el = document.getElementById('longevityCard');
- if (el) el.scrollIntoView({ behavior: 'smooth' });
- }, 150);
  });
  });
 
@@ -5831,14 +6048,6 @@ function fixOcrDecimalIfNeeded(rawVal, val, opt, ref) {
  const mainDateSel = document.getElementById('dateSelect');
  mainDateSel.value = e.target.value;
  renderDashboard();
- }
- if (window.location.hash === '#attia') {
- switchLabTab('attia');
- } else if (window.location.hash === '#longevityCard') {
- setTimeout(() => {
- const el = document.getElementById('longevityCard');
- if (el) el.scrollIntoView({ behavior: 'smooth' });
- }, 150);
  });
 
  document.getElementById('attiaResyncBtn').addEventListener('click', () => {
@@ -5885,7 +6094,6 @@ function fixOcrDecimalIfNeeded(rawVal, val, opt, ref) {
  const height = parseFloat(document.getElementById('longevityHeight').value);
  const waist = parseFloat(document.getElementById('longevityWaist').value);
 
- // 1. BRI & WHtR (virker også uden bloddata)
  const tileBri = document.getElementById('tileBRI');
  const valBri = document.getElementById('valBRI');
  const badgeBri = document.getElementById('badgeBRI');
@@ -5913,7 +6121,6 @@ function fixOcrDecimalIfNeeded(rawVal, val, opt, ref) {
  }
  }
 
- // Lookup current blood markers
  const byCode = new Map((currentSet || []).map(r => [String(r.code || '').toUpperCase(), r]));
  const getV = (...codes) => {
  for (const c of codes) {
@@ -5923,7 +6130,6 @@ function fixOcrDecimalIfNeeded(rawVal, val, opt, ref) {
  return NaN;
  };
 
- // 2. TyG-indeks (TG & GLU)
  const tileTyg = document.getElementById('tileTyG');
  const valTyg = document.getElementById('valTyG');
  const badgeTyg = document.getElementById('badgeTyG');
@@ -5955,7 +6161,6 @@ function fixOcrDecimalIfNeeded(rawVal, val, opt, ref) {
  descTyg.textContent = 'Indlæs en Pandonia-rapport med triglycerider (TG) og glukose (GLU) for automatisk beregning.';
  }
 
- // 3. PhenoAge (Morgan Levine 2018 – 9 markører + alder)
  const tilePa = document.getElementById('tilePhenoAge');
  const valPa = document.getElementById('valPhenoAge');
  const badgePa = document.getElementById('badgePhenoAge');
@@ -5964,31 +6169,16 @@ function fixOcrDecimalIfNeeded(rawVal, val, opt, ref) {
  badgePa.classList.remove('opt', 'ref', 'out');
 
  const paMarkers = {
- ALB: getV('ALB'),
- Crea: getV('CREA'),
- GLU: gluVal,
- CRP: getV('CRP', 'HS-CRP'),
- 'LYMP%': getV('LYMP%'),
- MCV: getV('MCV'),
- 'RDW-CV': getV('RDW-CV'),
- ALP: getV('ALP'),
- WBC: getV('WBC')
+ ALB: getV('ALB'), Crea: getV('CREA'), GLU: gluVal, CRP: getV('CRP', 'HS-CRP'),
+ 'LYMP%': getV('LYMP%'), MCV: getV('MCV'), 'RDW-CV': getV('RDW-CV'), ALP: getV('ALP'), WBC: getV('WBC')
  };
  const missing = Object.entries(paMarkers).filter(([, v]) => !Number.isFinite(v)).map(([k]) => k);
 
  if (missing.length === 0 && Number.isFinite(age) && age >= 18) {
  const crpMgDl = Math.max(0.01, paMarkers.CRP / 10);
- const xb = -19.9067
- - 0.0336 * paMarkers.ALB
- + 0.0095 * paMarkers.Crea
- + 0.1953 * paMarkers.GLU
- + 0.0954 * Math.log(crpMgDl)
- - 0.0120 * paMarkers['LYMP%']
- + 0.0268 * paMarkers.MCV
- + 0.3306 * paMarkers['RDW-CV']
- + 0.00188 * paMarkers.ALP
- + 0.0554 * paMarkers.WBC
- + 0.0804 * age;
+ const xb = -19.9067 - 0.0336 * paMarkers.ALB + 0.0095 * paMarkers.Crea + 0.1953 * paMarkers.GLU
+ + 0.0954 * Math.log(crpMgDl) - 0.0120 * paMarkers['LYMP%'] + 0.0268 * paMarkers.MCV
+ + 0.3306 * paMarkers['RDW-CV'] + 0.00188 * paMarkers.ALP + 0.0554 * paMarkers.WBC + 0.0804 * age;
  const gamma = 0.0076927;
  let m = 1 - Math.exp(-Math.exp(xb) * (Math.exp(120 * gamma) - 1) / gamma);
  m = Math.min(Math.max(m, 1e-12), 1 - 1e-12);
@@ -6020,7 +6210,6 @@ function fixOcrDecimalIfNeeded(rawVal, val, opt, ref) {
  if (!el) return;
  el.addEventListener('input', () => {
  saveLongevityMeta();
- // Hold taljemål synkroniseret med Attia-fanen hvis cm er valgt
  if (id === 'longevityWaist' && document.getElementById('attia-waist-unit').value === 'cm') {
  document.getElementById('attia-waist-input').value = el.value;
  document.getElementById('attia-waist-slider').value = el.value;
@@ -6051,5 +6240,100 @@ function fixOcrDecimalIfNeeded(rawVal, val, opt, ref) {
  }, 150);
  }
 </script>
+
+<!-- Fast kontakt-knap nederst til højre -->
+<button type="button" class="rl-fab-contact no-print" onclick="openRlLabContactModal()">Kontakt os</button>
+
+<!-- GDPR-sikker kontakt-modal (sender ingen helbredsdata) -->
+<div class="rl-cmodal-backdrop no-print" id="rlLabContactModal" role="dialog" aria-modal="true" aria-labelledby="rlLabContactTitle">
+  <div class="rl-cmodal-box">
+    <button type="button" class="rl-cmodal-close" id="rlLabContactClose" aria-label="Luk kontaktvindue">&times;</button>
+    <div class="rl-cmodal-kicker">Uforpligtende dialog · RechargeLife</div>
+    <h3 id="rlLabContactTitle">Bliv ringet op eller skriv til os</h3>
+    <p class="rl-cmodal-sub">Vil du høre, hvordan et HBOT- eller restitutionsforløb kan støtte dig? Efterlad dine kontaktoplysninger, så vender vi tilbage hurtigst muligt.</p>
+    <div class="rl-cmodal-gdpr">
+      <strong>Privatliv (GDPR):</strong> Dine tal fra værktøjet sendes <strong>ikke</strong> med herfra. Undlad venligst at skrive CPR-nummer eller følsomme blodtal/diagnoser i beskedfeltet – del i stedet din PDF-oversigt sikkert via EasyPractice eller ved samtalen.
+    </div>
+    <form id="rlLabContactForm" class="rl-cmodal-form" action="https://formspree.io/f/xkjjldqw" method="POST">
+      <input type="hidden" name="_subject" value="Henvendelse fra RechargeLife Lab (lab.rechargelife.dk – Bloddata & Biologisk Alder)" />
+      <input type="hidden" name="Side_Kilde" id="rlLabContactSource" value="lab.rechargelife.dk – Bloddata & Biologisk Alder" />
+      <div class="rl-cmodal-field">
+        <label for="rlcNavn">Navn</label>
+        <input id="rlcNavn" name="Navn" type="text" maxlength="100" required placeholder="Dit navn" />
+      </div>
+      <div class="rl-cmodal-row">
+        <div class="rl-cmodal-field">
+          <label for="rlcTlf">Telefon</label>
+          <input id="rlcTlf" name="Telefon" type="tel" maxlength="25" required placeholder="F.eks. 12 34 56 78" />
+        </div>
+        <div class="rl-cmodal-field">
+          <label for="rlcEmail">E-mail</label>
+          <input id="rlcEmail" name="Email" type="email" maxlength="100" required placeholder="din@email.dk" />
+        </div>
+      </div>
+      <div class="rl-cmodal-field">
+        <label for="rlcBesked">Kort besked (uden følsomme helbredsdata)</label>
+        <textarea id="rlcBesked" name="Kommentar" rows="3" maxlength="800" required placeholder="F.eks. Jeg vil gerne høre mere om et forløb hos RechargeLife eller booke en afklarende samtale..."></textarea>
+      </div>
+      <button type="submit" class="rl-cmodal-submit" id="rlLabContactSubmit">Send forespørgsel</button>
+    </form>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const modal = document.getElementById('rlLabContactModal');
+    const closeBtn = document.getElementById('rlLabContactClose');
+    const form = document.getElementById('rlLabContactForm');
+    const sourceInput = document.getElementById('rlLabContactSource');
+    if (!modal || !form) return;
+
+    window.openRlLabContactModal = function () {
+      
+      const isAttiaVisible = document.getElementById('attiaSection') && document.getElementById('attiaSection').style.display === 'block';
+      sourceInput.value = isAttiaVisible
+        ? 'lab.rechargelife.dk – Metabolisk Sundhed (Attia)'
+        : 'lab.rechargelife.dk – Bloddata & Biologisk Alder';
+    
+      modal.classList.add('open');
+      const first = document.getElementById('rlcNavn');
+      if (first) setTimeout(() => first.focus(), 60);
+    };
+
+    function closeModal() {
+      modal.classList.remove('open');
+    }
+
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('rlLabContactSubmit');
+      const orig = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Sender...';
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { 'Accept': 'application/json' }
+        });
+        if (res.ok) {
+          form.innerHTML = '<div style="padding:16px;background:#E5F0EC;color:#2E6F5E;border-radius:12px;font-size:0.9rem;"><strong>Tak for din besked!</strong><br>Vi har modtaget din henvendelse og vender tilbage hurtigst muligt.</div>';
+          setTimeout(closeModal, 2600);
+        } else {
+          btn.disabled = false;
+          btn.textContent = orig;
+        }
+      } catch (_) {
+        btn.disabled = false;
+        btn.textContent = orig;
+      }
+    });
+  })();
+</script>
+
 </body>
 </html>
