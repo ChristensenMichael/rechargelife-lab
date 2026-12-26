@@ -2253,6 +2253,17 @@
   background: #012D40;
   transform: translateY(-2px);
 }
+@media (max-width: 640px) {
+  main { padding-bottom: 84px; }
+  .rl-fab-contact {
+    bottom: 12px;
+    right: 12px;
+    padding: 8px 14px;
+    font-size: 0.7rem;
+    letter-spacing: 0.05em;
+    opacity: 0.94;
+  }
+}
 
 /* GDPR-sikker kontakt-modal */
 .rl-cmodal-backdrop {
@@ -3953,8 +3964,14 @@
  const sdComp = w1 * sdOpt + w2 * sdRef;
 
  const numSd = sdComp > 0 ? Math.abs(muOpt - r.value) / sdComp : 0;
- const penalization = pandoniaVLookup(numSd, PANDONIA_PEN_TABLE);
- const score = pandoniaVLookup(numSd, PANDONIA_SCORE_TABLE);
+ let penalization = pandoniaVLookup(numSd, PANDONIA_PEN_TABLE);
+ let score = pandoniaVLookup(numSd, PANDONIA_SCORE_TABLE);
+
+ const isOutOfRef = hasRef && (r.value < rMin || r.value > rMax);
+ if (isOutOfRef) {
+ penalization = Math.max(penalization, 1.25) * 1.35;
+ score = Math.min(score, 70);
+ }
 
  return { score, penalization, numSd };
  }
