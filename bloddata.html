@@ -1247,7 +1247,6 @@
         ds.updatedAt = new Date().toISOString();
         persistSavedDatasets();
         allRecords = ds.records.map(r => ({ ...r }));
-        // Skift til "Samlet seneste" så den nye måling vises sammen med resten af panelet
         document.getElementById('dateSelect').value = '__LATEST_COMBINED__';
         renderDashboard();
         closeManualEntryModal();
@@ -1256,7 +1255,6 @@
       }
     }
 
-    // Hvis intet datasæt er aktivt, opret et nyt
     saveNewDataset(`Egne målinger (${formatDateDa(date)})`, [newRec]);
     closeManualEntryModal();
     showStatus(`Oprettede nyt datasæt med ${newRec.name} (${fmtDa(newRec.value)} ${newRec.unit}).`);
@@ -1345,9 +1343,10 @@
     const missing = core9.filter(k => !Number.isFinite(paMarkers[k]));
 
     if (missing.length === 0 && Number.isFinite(age) && age >= 18) {
-      // Hvis brugeren tager kreatin og Crea er udeladt, bruger vi neutral Crea (82) til estimatet og oplyser om det
+      // Kønsspecifik neutral Crea (66 for kvinder, 82 for mænd) og kun nedjustering (Math.min)
       const creaExcluded = Boolean(getExclusionReason('CREA'));
-      const effectiveCrea = creaExcluded ? 82.0 : paMarkers.CREA;
+      const neutralCrea = sex === 'female' ? 66.0 : 82.0;
+      const effectiveCrea = creaExcluded ? Math.min(paMarkers.CREA, neutralCrea) : paMarkers.CREA;
       const crpMgDl = Math.max(0.01, paMarkers.CRP / 10);
       const xb = -19.9067 - 0.0336 * paMarkers.ALB + 0.0095 * effectiveCrea + 0.1953 * paMarkers.GLU
         + 0.0954 * Math.log(crpMgDl) - 0.0120 * paMarkers['LYMP%'] + 0.0268 * paMarkers.MCV
@@ -1367,7 +1366,7 @@
       else if (diff <= 2) { tilePa.classList.add('ref'); badgePa.classList.add('ref'); badgePa.textContent = `${diff > 0 ? '+' : ''}${fmtDa(diff, 1)} år ift. kronologisk alder`; scorePheno = Math.round(80 - Math.max(0, diff) * 6); }
       else { tilePa.classList.add('out'); badgePa.classList.add('out'); badgePa.textContent = `+${fmtDa(diff, 1)} år over kronologisk alder`; scorePheno = Math.max(25, Math.round(62 - (diff - 2) * 5)); }
       descPa.textContent = creaExcluded
-        ? `Beregnet ud fra din alder (${age} år) med neutraliseret Crea pga. kreatintilskud/udeladelse.`
+        ? `Beregnet ud fra din alder (${age} år) med kønsspecifikt loft på Crea (${fmtDa(effectiveCrea, 0)} µmol/L) pga. kreatintilskud/udeladelse.`
         : `Beregnet ud fra alle 9 Levine-markører og din indtastede alder (${age} år).`;
     } else {
       valPa.textContent = '–'; document.getElementById('pgAgeVal').textContent = '–'; document.getElementById('pgAgeDot').style.display = 'none';
@@ -1611,7 +1610,6 @@
 
   function computeAxisScoreFromRecords(items, axisId) {
     if (!items || !items.length) return null;
-    // Udelad markører påvirket af kosttilskud eller manuelt markeret som irrelevant
     let activeItems = items.filter(r => !getExclusionReason(r.code));
     if (!activeItems.length) return null;
     if (axisId === 'Signaling') {
@@ -1658,7 +1656,6 @@
     return { scores, overall: valid.length ? Math.round(valid.reduce((a, b) => a + b, 0) / valid.length) : null };
   }
 
-  // Hjælper: Bygger "Samlet seneste" (nyeste måling pr. markør på tværs af alle datoer)
   function getCombinedLatestSet() {
     const map = new Map();
     const sorted = [...allRecords].sort((a, b) => b.date.localeCompare(a.date));
@@ -1705,7 +1702,6 @@
     if (byCode.has('T') && byCode.has('SHBG') && byCode.get('SHBG') > 0) { const v = +((byCode.get('T') / byCode.get('SHBG')) * 100).toFixed(1); ratios.push({ name: 'FAI', val: `${fmtDa(v, 1)} %`, cls: v >= 40 && v <= 95 ? 'opt' : 'ref' }); }
     ratioStrip.innerHTML = ratios.map(rt => `<div class="ratio-pill-card"><span>${rt.name}:</span><strong>${rt.val}</strong><span class="status-chip ${rt.cls}" style="margin:0;">${rt.cls === 'opt' ? 'Optimal' : (rt.cls === 'ref' ? 'Moderat' : 'Fokus')}</span></div>`).join('');
 
-    // Filtrér udeladte/tilskudspåvirkede markører fra Fokus-listen
     const activeEvaluated = currentSet.filter(r => !getExclusionReason(r.code)).map(r => ({ r, ev: evaluateMarker(r), prev: prevRecordByCode.get(r.code.toUpperCase()) }));
     const outItems = activeEvaluated.filter(x => x.ev.status === 'out'), refItems = activeEvaluated.filter(x => x.ev.status === 'ref'), optItems = activeEvaluated.filter(x => x.ev.status === 'opt');
     const bestAxes = AXES.map(a => ({ id: a.id, score: curAxis.scores[a.id] })).filter(a => a.score !== null).sort((a, b) => b.score - a.score).slice(0, 2);
@@ -1720,7 +1716,6 @@
     grid.innerHTML = `<div class="analysis-box ok"><h3>Styrker i rapporten</h3><ul class="analysis-list">${strengths.join('')}</ul></div><div class="analysis-box focus"><h3>Fokus &amp; outliers</h3><ul class="analysis-list">${focus.join('')}</ul></div><div class="analysis-box trend"><h3>Udvikling over tid</h3><ul class="analysis-list">${trendLines.join('')}</ul></div>`;
   }
 
-  // Lag 2: AI-syntese med kosttilskud & udeladte markører
   document.getElementById('runAiSynthesisBtn').addEventListener('click', async () => {
     const selVal = document.getElementById('dateSelect').value;
     const currentSet = selVal === '__LATEST_COMBINED__' ? getCombinedLatestSet() : allRecords.filter(r => r.date === selVal);
